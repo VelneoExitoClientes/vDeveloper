@@ -1,0 +1,54 @@
+---
+name: velneo38-probar
+description: Prueba un desarrollo Velneo 38 contra los criterios de aceptación del plan aprobado — de forma visual en vClient por VNC y, si hace falta, comprobando datos con la API REST de Instancia o vDataClient. Guarda las evidencias (capturas) y el resultado en pruebas.md. Úsala tras programar, o cuando el usuario diga "prueba", "verifica", "comprueba que funciona".
+---
+
+# Probar el desarrollo
+
+## 1. Preparar
+
+1. Lee los **criterios de aceptación** y la tabla "Cómo lo vamos a probar" de `plan.md`.
+2. Comprueba que la instancia de pruebas (`config.json → vserver.instancia_pruebas`) tiene los cambios (si hace falta, refrescar o reiniciar la instancia: pide confirmación y usa `velneo38-api-admin`).
+3. Prepara los datos de prueba:
+   - Preferible: crearlos desde vClient, como haría un usuario.
+   - Alternativa: con la API REST de Instancia (`velneo38-api-instancia`), **solo en desarrollo/pruebas**.
+   - Apunta los datos de prueba creados para poder limpiarlos al final si el usuario quiere.
+
+## 2. Ejecutar
+
+Para cada criterio de aceptación:
+1. Conéctate por VNC (`velneo38-vnc`) y abre **vClient** con la instancia de pruebas (pide usuario y clave).
+2. Reproduce el escenario paso a paso como lo haría el usuario final.
+3. Comprueba el resultado **en pantalla** y, si aplica, también en los datos (API de Instancia o vDataClient).
+4. Guarda la captura que lo demuestra en `capturas/`.
+5. Prueba también algún caso límite razonable (campo vacío, valor negativo, registro sin enlace…).
+
+Anota cualquier cosa extraña que veas aunque no forme parte de la prueba: va en "Otros hallazgos".
+
+## 3. Registrar en `pruebas.md`
+
+```markdown
+# Pruebas — <ID>
+Fecha: … · Instancia: … · Usuario de prueba: <solo el nombre, nunca la clave>
+
+| Criterio | Qué se hizo | Qué se esperaba | Qué pasó | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| CA1 | … | … | … | ✅ OK / ❌ KO | capturas/01-….png |
+
+## Otros hallazgos (no pedidos)
+- … (o "Ninguno")
+
+## Datos de prueba creados
+- …
+```
+
+## 4. Si algo falla
+
+- Si la causa está dentro de lo aprobado: corrige con `velneo38-programar`, pasa el inspector y **repite la prueba completa del criterio**.
+- Si el arreglo cambia el alcance: vuelve a `velneo38-disenar`.
+- Si parece un fallo de la plataforma Velneo: documéntalo con pasos para reproducirlo y avisa al usuario.
+
+## 5. Resultado
+
+No se pasa a guardar versión e informe hasta que todos los criterios estén en ✅, salvo que el usuario decida aceptar alguno en ❌ (apúntalo en `pruebas.md` con su motivo).
+No inventes resultados: cada OK o KO tiene que corresponder a algo que hayas comprobado de verdad.

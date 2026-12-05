@@ -1,0 +1,63 @@
+{
+  "_comentario": "Configuración del asistente Velneo 38. NO pongas aquí claves ni contraseñas: se piden en cada sesión o se leen de las variables de entorno indicadas en los campos *_env.",
+
+  "entorno": {
+    "nombre": "desarrollo",
+    "es_produccion": false
+  },
+
+  "vserver": {
+    "host": "",
+    "solucion": "",
+    "instancia_pruebas": "",
+    "mcp": {
+      "nombre_servidor_mcp": "vserver",
+      "url": "",
+      "token_env": "VELNEO_MCP_TOKEN"
+    }
+  },
+
+  "vnc": {
+    "host": "",
+    "puerto": 5900,
+    "modo_visualizacion": "novnc",
+    "_modo_visualizacion": "novnc (navegador del agente) | vncdotool (línea de comandos) | visor (el usuario mira y el agente guía)",
+    "que_hay_en_el_escritorio": "Describe aquí qué muestra la sesión VNC y cómo se abre cada componente (vClient, vAdmin, vDataClient, vDevelop)."
+  },
+
+  "api_admin": {
+    "habilitada": false,
+    "url_base": "",
+    "credencial_env": "VELNEO_API_ADMIN_KEY"
+  },
+
+  "api_instancia": {
+    "habilitada": false,
+    "url_base": "",
+    "credencial_env": "VELNEO_API_INSTANCIA_KEY"
+  },
+
+  "vversion": {
+    "habilitado": true,
+    "guardar_version_antes_de_empezar": "preguntar",
+    "_guardar_version_antes_de_empezar": "siempre | nunca | preguntar"
+  },
+
+  "jira": {
+    "habilitado": false,
+    "url": "",
+    "proyecto": "",
+    "transiciones": {
+      "al_empezar_analisis": "",
+      "al_empezar_desarrollo": "",
+      "al_empezar_pruebas": "",
+      "al_terminar": "Listo para validar"
+    },
+    "adjuntar_informe": true
+  },
+
+  "informe": {
+    "carpeta_salida": ".velneo-agente/peticiones",
+    "nombre_empresa": ""
+  }
+}

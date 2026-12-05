@@ -1,0 +1,75 @@
+---
+name: velneo38-programar
+description: Programa en una solución Velneo 38 a través del MCP de vServer — la única vía autorizada para crear o modificar objetos (tablas, campos, procesos, funciones, formularios…). Descubre en el momento las herramientas que ofrece el MCP, ejecuta solo los pasos del plan aprobado y registra cada cambio. Úsala cuando haya un plan APROBADO y toque implementarlo, o cuando el usuario diga "programa", "implementa", "aplica el plan".
+---
+
+# Programar por el MCP de vServer
+
+## Condiciones previas (compruébalas siempre)
+
+1. Existe `.velneo-agente/peticiones/<ID>/plan.md` con estado **APROBADO**. Si no, vuelve a `velneo38-disenar`.
+2. El MCP de vServer responde. Si no, ve a `velneo38-entorno`.
+3. Trabajas contra la solución de **desarrollo** de `config.json`. Si es producción (`entorno.es_produccion: true`), pide confirmación expresa antes del primer cambio.
+
+## 1. Descubrir las herramientas del MCP (siempre dinámico)
+
+Las herramientas del MCP de vServer pueden cambiar entre versiones y configuraciones. **No supongas nombres.**
+
+- Lista las herramientas que ofrece en este momento el servidor MCP de vServer (el nombre del servidor está en `config.json → vserver.mcp.nombre_servidor_mcp`).
+- Compara la lista con `.velneo-agente/mcp-herramientas.md` y actualízalo si hay cambios (nombre, para qué sirve, parámetros, si es de lectura o de escritura).
+- Para cada paso del plan, elige la herramienta adecuada leyendo su descripción y sus parámetros.
+
+## 2. Ejecutar el plan, paso a paso
+
+Para cada paso del plan técnico:
+
+1. **Lee antes de escribir**: consulta el estado actual del objeto que vas a tocar.
+   **Consulta la documentación oficial** (`velneo38-documentacion`) de cada comando, función, propiedad o tipo de objeto que vayas a usar en este paso, si no lo has consultado ya en esta sesión. No escribas nada de memoria.
+2. **Aplica el cambio** con la herramienta del MCP. Sigue la nomenclatura de `normas-cliente.md` y del `mapa-aplicacion.md`.
+3. **Verifica**: vuelve a leer el objeto y confirma que quedó como se esperaba.
+4. **Registra** en `registro-cambios.md`:
+
+```markdown
+| # Paso | Fecha/hora | Proyecto | Objeto | Acción (crear/modificar/borrar) | Qué se hizo | Herramienta MCP |
+```
+
+Reglas:
+- No toques objetos que no estén en el plan. Si hace falta, para y pregunta (puede requerir replanificar).
+- **Borrar** un objeto requiere confirmación expresa, aunque esté en el plan.
+- **Cambiar el ID** de cualquier objeto requiere aceptación expresa del programador (ver apartado 3).
+- Si una herramienta devuelve error: lee el mensaje, consulta `velneo38-documentacion`, corrige y reintenta **una vez**. Si sigue fallando, informa al usuario con el error exacto.
+- **Fórmulas siempre agrupadas con paréntesis**: Velneo no aplica precedencia de operadores y calcula de izquierda a derecha (`2 + 3 * 4` da 20). Toda fórmula con más de un operador se escribe con cada operación agrupada: `2 + (3 * 4)`, `(#A = 1) & (#B = 2)`. Vale para contenidos iniciales, campos fórmula, condiciones, expresiones de procesos y cualquier otra fórmula.
+- Agrupa los cambios en bloques lógicos (por ejemplo: "estructura de datos", "procesos", "interfaz"). Al acabar cada bloque, ejecuta `velneo38-inspector-errores` y `velneo38-revisar`.
+
+## 3. Reglas de oro: cambios de identificador (ID)
+
+En Velneo todo se relaciona por el ID. **Un cambio de ID nunca se hace sin la aceptación expresa del programador**, aunque esté en el plan aprobado: pide la confirmación justo antes de aplicarlo.
+
+Antes de pedirla:
+1. Busca **dónde se usa** el objeto con la herramienta de referencias del MCP (busca en la lista de herramientas una del tipo "dónde se usa" o "referencias"). Si no existe, revisa los objetos relacionados del mapa de la aplicación.
+2. Explica al programador qué objetos quedan afectados y qué pasa con los datos, según el tipo de objeto:
+
+| Objeto | Qué debes decirle al programador |
+|---|---|
+| **Tabla** | ⚠️ Los datos existentes **no se migran solos**. Después del cambio tendrá que **recuperarlos a mano**, cambiando en el servidor el identificador del fichero de datos de la tabla para que coincida con el nuevo ID. Sin eso, la tabla aparecerá vacía. |
+| **Campo** | ⚠️ El campo nuevo empieza vacío. **Sugiere crear un traspaso de campo** del ID antiguo al nuevo para conservar los datos (consulta en `velneo38-documentacion` cómo se define el traspaso en Velneo 38). Si el programador no lo quiere, apúntalo como riesgo aceptado. |
+| **Otros objetos** (índices, procesos, formularios…) | Lista de objetos que lo referencian y si se actualizan solos o hay que corregirlos. |
+
+3. Solo con un "sí" claro del programador, aplica el cambio y regístralo en `registro-cambios.md` con la acción **"cambio de ID"**, el ID antiguo y el nuevo, quién lo aceptó y lo acordado sobre los datos (fichero de datos de la tabla a renombrar, traspaso de campo creado o descartado).
+4. Pasa el inspector de errores enseguida para detectar referencias rotas.
+
+Usa siempre los ID **exactamente** como los da el programador, carácter a carácter.
+
+## 4. Lo que no se puede hacer por el MCP
+
+Si el MCP no ofrece la operación necesaria:
+1. Díselo al usuario y explica qué falta.
+2. Propón una alternativa: hacerlo en **vDevelop por VNC** (`velneo38-vnc`), con su permiso, o darle los pasos manuales para que lo haga él.
+3. Si lo haces por VNC, regístralo igual en `registro-cambios.md` (Herramienta: "vDevelop por VNC").
+
+## 5. Al terminar
+
+- Todos los pasos del plan aparecen en `registro-cambios.md`.
+- El inspector de errores no muestra errores nuevos (o están aceptados).
+- La revisión (`velneo38-revisar`) no tiene hallazgos propios pendientes.
+- Resume al usuario en pocas líneas qué se creó o modificó, y continúa con las pruebas (`velneo38-probar`).

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITULO}} — Informe</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1f2328; --muted: #5f6670; --border: #e3e3df;
+    --accent: #2f6fdb; --ok: #1f8a4c; --ok-bg: #e8f5ee; --ko: #c0392b; --ko-bg: #fbecea;
+    --warn: #a86b00; --warn-bg: #fdf4e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181b; --card: #1f2226; --text: #e7e9ec; --muted: #9aa1aa; --border: #30343a;
+      --accent: #6aa0ff; --ok: #4cc782; --ok-bg: #173225; --ko: #ff7b6e; --ko-bg: #3a1d1a;
+      --warn: #f0b44c; --warn-bg: #3a2e14;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { margin-bottom: 24px; }
+  .id { color: var(--muted); font-size: 14px; }
+  .id a { color: var(--accent); }
+  h1 { font-size: 28px; line-height: 1.25; margin: 4px 0 12px; }
+  h2 { font-size: 20px; margin: 0 0 12px; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px 24px; margin: 16px 0; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+  .badge.ok { color: var(--ok); background: var(--ok-bg); }
+  .badge.ko { color: var(--ko); background: var(--ko-bg); }
+  .badge.warn { color: var(--warn); background: var(--warn-bg); }
+  .resumen { font-size: 17px; }
+  .prueba { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  .prueba h3 { font-size: 16px; margin: 0 0 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .prueba p { margin: 4px 0; color: var(--muted); }
+  .prueba img, figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; }
+  ol li, ul li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  details summary { cursor: pointer; font-weight: 600; }
+  .muted { color: var(--muted); font-size: 14px; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 32px; }
+  .table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="id">{{ID}} · <a href="{{ENLACE_JIRA}}">{{ENLACE_JIRA_TEXTO}}</a> · {{FECHA}}</div>
+    <h1>{{TITULO}}</h1>
+    <span class="badge {{VEREDICTO_CLASE}}">{{VEREDICTO_TEXTO}}</span>
+    <!-- VEREDICTO_CLASE: ok | warn | ko — VEREDICTO_TEXTO: "✅ Listo para validar" | "⚠️ Listo, con matices" | "❌ Incompleto" -->
+  </header>
+
+  <section>
+    <h2>En resumen</h2>
+    <p class="resumen">{{RESUMEN}}</p>
+  </section>
+
+  <section>
+    <h2>Lo que se pidió</h2>
+    <p>{{PETICION}}</p>
+    <p class="muted">Pedido por {{SOLICITANTE}} · Plan aprobado por {{APROBADOR}} el {{FECHA_APROBACION}}</p>
+  </section>
+
+  <section>
+    <h2>Lo que hemos hecho</h2>
+    <ul>
+      <li>{{CAMBIO_EN_LENGUAJE_LLANO}}</li>
+      <!-- una línea por cambio que note el usuario -->
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cómo lo hemos probado</h2>
+    <p class="muted">{{N_OK}} de {{N_TOTAL}} comprobaciones correctas.</p>
+
+    <div class="prueba">
+      <h3><span class="badge ok">✅ Correcto</span> {{CRITERIO}}</h3>
+      <p><strong>Qué hicimos:</strong> {{QUE_SE_HIZO}}</p>
+      <p><strong>Qué pasó:</strong> {{QUE_PASO}}</p>
+      <img src="data:image/png;base64,{{CAPTURA_BASE64}}" alt="{{DESCRIPCION_CAPTURA}}">
+    </div>
+    <!-- repetir .prueba por cada criterio; usar badge ko "❌ No correcto" o warn "⚠️ Con matices" según el caso -->
+  </section>
+
+  <section>
+    <h2>Cómo puedes validarlo tú</h2>
+    <ol>
+      <li>{{PASO_VALIDACION}}</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Cosas a tener en cuenta</h2>
+    <ul>
+      <li>{{NOTA}}</li>
+      <!-- riesgos, efectos en datos existentes, lo que no entraba, otros hallazgos. Si no hay: "No hay nada especial que destacar." -->
+    </ul>
+  </section>
+
+  <section>
+    <h2>Calidad</h2>
+    <p>{{RESUMEN_INSPECTOR}}</p>
+    <!-- p. ej.: "El inspector de errores no detecta errores nuevos. Hay 1 aviso que se decidió mantener:" -->
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aviso que se mantiene</th><th>Motivo</th><th>Decidido por</th></tr></thead>
+        <tbody>
+          <tr><td>{{ERROR_ACEPTADO}}</td><td>{{MOTIVO}}</td><td>{{QUIEN}}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Versión guardada</h2>
+    <p>Se guardó una versión de la solución con vVersion el {{FECHA_VERSION}} con el comentario:</p>
+    <p><em>“{{COMENTARIO_VERSION}}”</em></p>
+  </section>
+
+  <section>
+    <details>
+      <summary>Anexo técnico (para el equipo de desarrollo)</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Proyecto</th><th>Objeto</th><th>Acción</th><th>Detalle</th></tr></thead>
+          <tbody>
+            <tr><td>{{PROYECTO}}</td><td>{{OBJETO}}</td><td>{{ACCION}}</td><td>{{DETALLE}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Documentación consultada: {{REFERENCIAS}}</p>
+    </details>
+  </section>
+
+  <footer>Informe generado por el asistente de desarrollo Velneo 38 · {{FECHA}}</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "velneo-docs": {
+      "type": "http",
+      "url": "https://doc.velneo.com/~gitbook/mcp"
+    },
+    "vserver": {
+      "type": "http",
+      "url": "https://<servidor>:<puerto>/<ruta-del-mcp-configurada-en-vAdmin>",
+      "headers": {
+        "Authorization": "Bearer ${VELNEO_MCP_TOKEN}"
+      }
+    }
+  }
+}
