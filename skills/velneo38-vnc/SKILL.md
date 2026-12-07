@@ -1,6 +1,6 @@
 ---
 name: velneo38-vnc
-description: Conecta por VNC al entorno Velneo 38 para ver y controlar vClient, vAdmin, vDataClient y vDevelop — probar la aplicación, revisar datos, configurar el servidor desde vAdmin o hacer en vDevelop lo que el MCP no permite (por ejemplo, guardar versión con vVersion). Pide SIEMPRE usuario y clave al conectar. Úsala cuando haya que "abrir el vClient", "entrar en vAdmin", "ver los datos en vDataClient", "abrir vDevelop" o probar visualmente.
+description: Conecta por VNC al entorno Velneo 38 para ver y controlar vClient, vAdmin, vDataClient y vDevelop — probar la aplicación, revisar datos, configurar el servidor desde vAdmin o hacer en vDevelop lo que el MCP no permite (por ejemplo, guardar versión con vVersion). Pide SIEMPRE usuario y clave al conectar. Úsala cuando haya que "abrir el vClient", "entrar en vAdmin", "ver los datos en vDataClient", "abrir vDevelop" o probar visualmente. Si no hay escritorio VNC, puede lanzar vClient como servidor VNC con el plugin qvnc.
 ---
 
 # Acceso por VNC a los componentes de Velneo
@@ -36,6 +36,30 @@ Pasa la clave por una variable de entorno para que no quede en el historial. Mir
 
 **C) Visor del usuario.** El usuario abre su visor VNC y el agente le guía paso a paso ("pulsa…", "¿qué ves ahora?").
 
+## 2.1 Si no hay escritorio VNC: lanzar vClient como servidor VNC (plugin qvnc)
+
+Si el servidor no tiene un escritorio VNC con los componentes abiertos, o quieres una sesión limpia solo para probar, puedes arrancar **vClient sin interfaz gráfica** y que él mismo sirva su pantalla por VNC, con el plugin de plataforma **qvnc** de Qt.
+
+1. **Requisitos**:
+   - El plugin qvnc tiene que estar disponible junto a vClient (plugins de plataforma de Qt). Si no está, díselo al usuario: no se puede usar este modo.
+   - El usuario de Velneo con el que se entra necesita **permiso de ejecución sobre la instancia** de la aplicación.
+2. **Arrancar vClient** con la plataforma VNC, indicando tamaño de pantalla y puerto, y la conexión a la instancia:
+   ```bash
+   vClient -platform vnc:size=1280x800:port=5901 vatps://<usuario>@<host>/<INSTANCIA_APP>
+   ```
+   - `size=AnchoxAlto`: resolución de la sesión. Usa la misma al interpretar las capturas para que los clics no se desplacen.
+   - `port=N`: puerto VNC por el que se servirá vClient. Elige uno libre y distinto del de otras sesiones.
+   - `vatps://usuario@host/INSTANCIA_APP`: servidor, usuario e instancia de **aplicación** (la de pruebas de `config.json`). La **clave** no va en la línea de comandos: se escribe en la pantalla de acceso de vClient por VNC, o la teclea el usuario.
+   - Lanza vClient en segundo plano y apunta el proceso para cerrarlo al terminar.
+3. **Conectarse** a `<host>:<puerto>` con cualquiera de las formas del apartado 2 (noVNC con websockify apuntando a ese puerto, vncdotool o el visor del usuario).
+4. **Comprobar que cargó**: haz una captura. Si vClient muestra **«No se ha podido cargar la aplicación»**, lo normal es que el usuario no tenga permiso de ejecución sobre la instancia o que el nombre de la instancia no sea exacto: revísalo (vAdmin o `velneo38-api-admin`) antes de seguir.
+5. **Al terminar**, cierra ese vClient (el proceso que lanzaste) y el puente websockify si lo creaste.
+
+Ten en cuenta:
+- **Varios a la vez**: con qvnc, varios clientes VNC pueden ver y manejar la **misma** sesión simultáneamente. Es útil para que el usuario mire en directo lo que haces, pero avísale para que no toque mientras pruebas.
+- **Sin cifrar**: el protocolo VNC (RFB) de qvnc va sin cifrar. Úsalo solo en local o en una red de confianza (o a través de un túnel SSH/VPN). No lo expongas a Internet.
+- **Sin OpenGL**: lo que dependa de OpenGL (algunos controles gráficos o visores 3D) puede no verse o verse distinto. Si una prueba depende de ello, dilo y pruébalo en un escritorio real o con el usuario.
+
 ## 3. Componentes
 
 Lo que muestra la sesión VNC está descrito en `config.json → vnc.que_hay_en_el_escritorio`. Si no está descrito, haz una captura, descríbelo y guárdalo ahí.
@@ -60,4 +84,5 @@ Lo que muestra la sesión VNC está descrito en `config.json → vnc.que_hay_en_
 - **No conecta**: comprueba host, puerto y que el VNC está activo en el servidor (guía en `velneo38-guia-configuracion`).
 - **Pantalla negra o sin texto**: espera unos segundos y vuelve a capturar; puede estar cargando.
 - **Clics desplazados**: comprueba que la resolución de la captura coincide con la de la sesión.
-- El VNC suele admitir **un solo usuario a la vez**: avisa si el usuario también está conectado.
+- **Varios usuarios**: depende del servidor VNC. Un escritorio VNC normal suele admitir una sola conexión (o desconecta a la anterior); con vClient lanzado con **qvnc** varios pueden ver y manejar la misma sesión a la vez. En ambos casos, avisa si el usuario también está conectado.
+- **«No se ha podido cargar la aplicación»** al abrir vClient: falta permiso de ejecución del usuario sobre la instancia, o el nombre de la instancia no es exacto (ver apartado 2.1).
