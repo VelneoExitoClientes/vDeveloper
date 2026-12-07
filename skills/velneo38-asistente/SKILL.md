@@ -39,7 +39,7 @@ Según `vversion.guardar_version_antes_de_empezar` (siempre / nunca / preguntar)
 
 1. Si es Jira, transición "al empezar desarrollo".
 2. Ejecuta **`velneo38-programar`**: solo los pasos del plan aprobado, por el MCP de vServer, y apuntando cada cambio en `registro-cambios.md`.
-3. Al terminar cada bloque de cambios, ejecuta **`velneo38-inspector-errores`** y **`velneo38-revisar`** (fórmulas con paréntesis, cambios de ID, alcance). No sigas a pruebas con errores nuevos o hallazgos propios sin resolver o sin aceptar.
+3. Al terminar cada bloque de cambios, **reinicia la solución** (obligatorio, ver `velneo38-programar` 2.1) y ejecuta **`velneo38-inspector-errores`** y **`velneo38-revisar`** (fórmulas con paréntesis, cambios de ID, alcance). No sigas a pruebas con errores nuevos o hallazgos propios sin resolver o sin aceptar.
 
 ## Fase 6 — Probar
 

@@ -66,13 +66,31 @@ Velneo **no aplica precedencia de operadores**: las fórmulas se calculan **de i
 Por eso **es obligatorio agrupar con paréntesis** toda fórmula que tenga más de un operador, en cualquier sitio donde haya una: contenidos iniciales, campos fórmula, condiciones, filtros, expresiones de procesos, columnas de rejilla, etc.
 Lo controla la skill revisora **`velneo38-revisar`**, que se ejecuta después de cada bloque de cambios.
 
+## Regla de oro: reiniciar la solución después de cambiarla
+
+Los cambios hechos en la solución por el MCP de vServer **no se dan por buenos hasta reiniciar la solución**. Sin reiniciar, vClient y las instancias pueden seguir usando la versión anterior y la prueba no demuestra nada.
+
+1. **Después de cualquier cambio** en la solución por el MCP (crear, modificar o borrar objetos), **reinicia la solución** antes de verificar, probar o confirmar al usuario que el cambio quedó bien.
+2. Si haces varios cambios seguidos, basta con reiniciar una vez al terminar el bloque, pero siempre antes de verificar o probar.
+3. Para reiniciar, usa la herramienta del MCP de vServer que lo haga (búscala en la lista de herramientas) o, si no la hay, la API REST de Administración (`velneo38-api-admin`).
+4. Comprueba que el reinicio terminó bien. Si falla o no se puede reiniciar, **no des el cambio por bueno**: díselo al usuario con el error exacto.
+5. Apunta cada reinicio en `registro-cambios.md`.
+
+El detalle está en `velneo38-programar` y `velneo38-probar`.
+
 ## Reglas de seguridad
 
 - **Credenciales**: pide usuario y clave cuando hagan falta (VNC, vDevelop, APIs). No las escribas en ficheros, informes, comentarios de Jira ni en el chat. Solo se aceptan en variables de entorno indicadas en la configuración.
 - **Entorno**: trabaja contra la instancia o el servidor de **desarrollo/pruebas** de la configuración. Si te piden actuar sobre producción, avisa del riesgo y pide confirmación expresa.
-- **Pide confirmación antes de**: borrar objetos de la solución, modificar o borrar datos con la API de Instancia, parar o reiniciar el servidor o instancias con la API de Administración, o cambiar la configuración en vAdmin.
+- **Pide confirmación antes de**: borrar objetos de la solución, modificar o borrar datos con la API de Instancia, parar o reiniciar el servidor o instancias con la API de Administración, o cambiar la configuración en vAdmin. Excepción: el **reinicio de la solución de desarrollo** tras un cambio por el MCP es obligatorio; basta con avisar en una frase (en producción, confirmación expresa).
 - **No inventes**: si no sabes cómo se hace algo en Velneo, consulta la documentación oficial. Si no hay forma, dilo y propón una alternativa (hacerlo en vDevelop por VNC con permiso, o darle al usuario los pasos manuales).
 - **Errores de la plataforma**: si sospechas que algo es un fallo de Velneo y no de la aplicación, no lo tapes con un apaño. Explícalo y redacta un reporte para el soporte de Velneo.
+- **Dónde se reportan los hallazgos**: los fallos de la plataforma, del MCP de vServer o de cualquier herramienta de Velneo se envían por correo a **soporte@velneo.com**, indicando:
+  1. **Qué sucede**: qué se esperaba, qué pasó en su lugar, versión de Velneo y herramienta afectada (por ejemplo, el nombre de la herramienta del MCP y los parámetros usados, sin credenciales), con el mensaje de error exacto.
+  2. **Pasos para reproducirlo**, numerados y desde el principio.
+  3. **Si es posible, un `.vin` de ejemplo** que reproduzca el problema (mejor una solución mínima de prueba que la del cliente).
+
+  Redacta tú el correo y entrégaselo al usuario para que lo envíe; no lo envíes en su nombre. No incluyas credenciales ni datos de clientes.
 
 ## Dónde guardas tu trabajo
 

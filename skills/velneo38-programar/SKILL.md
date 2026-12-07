@@ -39,7 +39,18 @@ Reglas:
 - **Cambiar el ID** de cualquier objeto requiere aceptación expresa del programador (ver apartado 3).
 - Si una herramienta devuelve error: lee el mensaje, consulta `velneo38-documentacion`, corrige y reintenta **una vez**. Si sigue fallando, informa al usuario con el error exacto.
 - **Fórmulas siempre agrupadas con paréntesis**: Velneo no aplica precedencia de operadores y calcula de izquierda a derecha (`2 + 3 * 4` da 20). Toda fórmula con más de un operador se escribe con cada operación agrupada: `2 + (3 * 4)`, `(#A = 1) & (#B = 2)`. Vale para contenidos iniciales, campos fórmula, condiciones, expresiones de procesos y cualquier otra fórmula.
-- Agrupa los cambios en bloques lógicos (por ejemplo: "estructura de datos", "procesos", "interfaz"). Al acabar cada bloque, ejecuta `velneo38-inspector-errores` y `velneo38-revisar`.
+- Agrupa los cambios en bloques lógicos (por ejemplo: "estructura de datos", "procesos", "interfaz"). Al acabar cada bloque, **reinicia la solución** (apartado 2.1) y después ejecuta `velneo38-inspector-errores` y `velneo38-revisar`.
+- Si una herramienta del MCP falla de forma que parece un fallo de Velneo (no de tus parámetros), hace algo distinto de lo que dice su descripción o devuelve datos incorrectos, no lo tapes con un apaño: prepara el reporte para **soporte@velneo.com** como indica `CLAUDE.md` ("Dónde se reportan los hallazgos").
+
+### 2.1 Reiniciar la solución (obligatorio)
+
+Ningún cambio hecho por el MCP se da por bueno hasta reiniciar la solución.
+
+1. Avisa al usuario en una frase: "Reinicio la solución para aplicar los cambios". En **producción** pide confirmación expresa.
+2. Reinicia con la herramienta del MCP de vServer que lo haga (búscala en la lista de herramientas: `mcp-herramientas.md`) o, si no la hay, con la API REST de Administración (`velneo38-api-admin`).
+3. Comprueba que el reinicio terminó bien (estado de la solución o de la instancia). Si falla, **para**: no verifiques, no pruebes ni digas que el cambio está bien; informa del error exacto.
+4. Después del reinicio, vuelve a leer los objetos cambiados y confirma que siguen como se esperaba.
+5. Regístralo en `registro-cambios.md` con la acción **"reinicio de solución"** y la herramienta usada.
 
 ## 3. Reglas de oro: cambios de identificador (ID)
 
@@ -63,13 +74,14 @@ Usa siempre los ID **exactamente** como los da el programador, carácter a cará
 ## 4. Lo que no se puede hacer por el MCP
 
 Si el MCP no ofrece la operación necesaria:
-1. Díselo al usuario y explica qué falta.
+1. Díselo al usuario y explica qué falta. Si crees que el MCP debería ofrecerlo, propón reportarlo a **soporte@velneo.com** (ver `CLAUDE.md`).
 2. Propón una alternativa: hacerlo en **vDevelop por VNC** (`velneo38-vnc`), con su permiso, o darle los pasos manuales para que lo haga él.
 3. Si lo haces por VNC, regístralo igual en `registro-cambios.md` (Herramienta: "vDevelop por VNC").
 
 ## 5. Al terminar
 
 - Todos los pasos del plan aparecen en `registro-cambios.md`.
+- La solución se ha **reiniciado después del último cambio** y el reinicio terminó bien.
 - El inspector de errores no muestra errores nuevos (o están aceptados).
 - La revisión (`velneo38-revisar`) no tiene hallazgos propios pendientes.
 - Resume al usuario en pocas líneas qué se creó o modificó, y continúa con las pruebas (`velneo38-probar`).

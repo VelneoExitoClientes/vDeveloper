@@ -48,6 +48,8 @@ Si falta algo, el asistente te lo dice y te ofrece una **guía paso a paso** o c
 - Las claves no se guardan nunca en ficheros: se piden cuando hacen falta o se leen de variables de entorno.
 - Trabaja contra el entorno de desarrollo o pruebas. Para tocar producción, pide confirmación expresa.
 - Pide permiso antes de borrar objetos o datos, reiniciar servicios o cambiar la configuración en vAdmin.
+- Después de cambiar la solución por el MCP, **la reinicia siempre** antes de probar o dar el cambio por bueno (en desarrollo te avisa en una frase).
+- Si encuentra un fallo de Velneo, del MCP o de otra herramienta de la plataforma, te prepara el correo para **soporte@velneo.com** con qué sucede, los pasos para reproducirlo y, si es posible, un `.vin` de ejemplo.
 - **Nunca cambia un identificador (ID) sin tu aceptación expresa.** Si se cambia el ID de una tabla, te avisa de que tendrás que recuperar los datos a mano renombrando su fichero de datos en el servidor. Si es el de un campo, te propone un traspaso de campo para no perder datos.
 
 Instalación: ver `INSTALAR.md` (se le puede pasar directamente a otra IA para que lo instale).

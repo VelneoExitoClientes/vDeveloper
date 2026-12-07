@@ -8,7 +8,8 @@ description: Prueba un desarrollo Velneo 38 contra los criterios de aceptación 
 ## 1. Preparar
 
 1. Lee los **criterios de aceptación** y la tabla "Cómo lo vamos a probar" de `plan.md`.
-2. Comprueba que la instancia de pruebas (`config.json → vserver.instancia_pruebas`) tiene los cambios (si hace falta, refrescar o reiniciar la instancia: pide confirmación y usa `velneo38-api-admin`).
+2. **Comprueba que la solución se reinició después del último cambio** hecho por el MCP (mira `registro-cambios.md`). Si no consta, reiníciala antes de probar (`velneo38-programar`, apartado 2.1). Sin ese reinicio, la prueba no vale.
+   Comprueba también que la instancia de pruebas (`config.json → vserver.instancia_pruebas`) tiene los cambios.
 3. Prepara los datos de prueba:
    - Preferible: crearlos desde vClient, como haría un usuario.
    - Alternativa: con la API REST de Instancia (`velneo38-api-instancia`), **solo en desarrollo/pruebas**.
@@ -46,7 +47,12 @@ Fecha: … · Instancia: … · Usuario de prueba: <solo el nombre, nunca la cla
 
 - Si la causa está dentro de lo aprobado: corrige con `velneo38-programar`, pasa el inspector y **repite la prueba completa del criterio**.
 - Si el arreglo cambia el alcance: vuelve a `velneo38-disenar`.
-- Si parece un fallo de la plataforma Velneo: documéntalo con pasos para reproducirlo y avisa al usuario.
+- Si la corrección se hace por el MCP, **reinicia la solución** antes de repetir la prueba.
+- Si parece un fallo de la plataforma Velneo, del MCP o de otra herramienta: avisa al usuario y prepárale el correo para **soporte@velneo.com** con:
+  1. Qué sucede (esperado frente a obtenido, versión, herramienta y mensaje de error exacto).
+  2. Pasos numerados para reproducirlo.
+  3. Si es posible, un `.vin` de ejemplo que lo reproduzca.
+  Anótalo también en "Otros hallazgos" de `pruebas.md`.
 
 ## 5. Resultado
 

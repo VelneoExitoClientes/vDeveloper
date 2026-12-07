@@ -1,6 +1,6 @@
 ---
 name: velneo38-api-admin
-description: Usa la API REST de Administración de Velneo 38 para consultar y gestionar el servidor — estado, instancias, solución, usuarios, sesiones, etc. Las consultas son libres; cualquier acción que cambie el servidor (parar, arrancar o reiniciar instancias, cambiar configuración) requiere confirmación. Úsala cuando el usuario pregunte por el estado del servidor, haya que refrescar o reiniciar la instancia de pruebas, o para comprobaciones de administración.
+description: Usa la API REST de Administración de Velneo 38 para consultar y gestionar el servidor — estado, instancias, solución, usuarios, sesiones, etc. Las consultas son libres; cualquier acción que cambie el servidor (parar, arrancar o reiniciar instancias, cambiar configuración) requiere confirmación. Úsala cuando el usuario pregunte por el estado del servidor, haya que reiniciar la solución tras cambios por el MCP o refrescar o reiniciar la instancia de pruebas, o para comprobaciones de administración.
 ---
 
 # API REST de Administración
@@ -29,6 +29,7 @@ curl -s -H "<cabecera de autenticación según la documentación>" "<url_base>/<
 |---|---|
 | Consultar (GET): estado, versión, instancias, sesiones… | No |
 | Refrescar o reiniciar la instancia **de pruebas** | Sí (una frase basta) |
+| Reiniciar la solución **de desarrollo** tras cambios por el MCP | Obligatorio: basta con avisar en una frase |
 | Parar o arrancar servicios, cambiar configuración, usuarios | Sí, explicando el impacto |
 | Cualquier acción sobre **producción** | Sí, con aviso explícito del riesgo |
 
