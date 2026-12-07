@@ -78,6 +78,19 @@ Si el MCP no ofrece la operación necesaria:
 2. Propón una alternativa: hacerlo en **vDevelop por VNC** (`velneo38-vnc`), con su permiso, o darle los pasos manuales para que lo haga él.
 3. Si lo haces por VNC, regístralo igual en `registro-cambios.md` (Herramienta: "vDevelop por VNC").
 
+### 4.1 Comentar (desactivar) líneas `Rem` y `Libre`
+
+El MCP de vServer **no permite comentar líneas de proceso**: `editarPasos` solo borra, cambia o inserta pasos. En vDevelop, en cambio, el editor de procesos permite **Activar/Desactivar línea** (tecla **Shift + F6**): la línea queda comentada y no se ejecuta ([editor de procesos](https://doc.velneo.com/velneo-vdevelop/proyectos-objetos-y-editores/de-aplicacion-y-datos/proceso), [teclas aceleradoras](https://doc.velneo.com/velneo-vdevelop/lista-de-teclas-aceleradoras-de-velneo-vdevelop#editor-de-procesos)).
+
+Cuando haya que comentar las líneas `Rem` o las líneas vacías (sin comando o con el comando `Libre`) de un proceso, función o manejador de evento:
+1. **No lo intentes por el MCP** ni lo sustituyas por borrar las líneas: borrar no es lo mismo que comentar.
+2. Localiza las líneas con una herramienta de lectura del MCP (por ejemplo, `searchObjectsProperties` con `full:true`: los pasos `rem` y `libre` aparecen con su comando) y dile al usuario **cuántas hay y dónde** (objeto, manejador y número de paso).
+3. **Pregunta al usuario si quiere hacerlo por vDevelop.** Explícale que el MCP no lo permite y que lo harías tú en vDevelop por VNC.
+4. **Si responde que sí**, hazlo tú en **vDevelop por VNC**, siguiendo `velneo38-vnc` (apartado "Comentar líneas en vDevelop"). Si responde que no, no lo hagas: déjalo anotado y, si quiere, dale los pasos manuales.
+5. Regístralo en `registro-cambios.md` (Herramienta: "vDevelop por VNC"), **reinicia la solución** (apartado 2.1) y vuelve a leer el objeto por el MCP para comprobar que las líneas siguen ahí y que no se ha tocado nada más.
+
+Comentar una línea `Rem` o `Libre` no cambia lo que hace el proceso. Comentar cualquier otra línea **sí** lo cambia: eso solo se hace si está en el plan aprobado.
+
 ## 5. Al terminar
 
 - Todos los pasos del plan aparecen en `registro-cambios.md`.

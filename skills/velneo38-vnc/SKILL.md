@@ -79,6 +79,19 @@ Lo que muestra la sesión VNC está descrito en `config.json → vnc.que_hay_en_
 - Guarda las capturas útiles como evidencia en `.velneo-agente/peticiones/<ID>/capturas/` con nombres descriptivos (`03-ficha-cliente-descuento-ok.png`).
 - Al terminar, cierra lo que hayas abierto (componentes, puente websockify) y díselo al usuario.
 
+## 5. Comentar líneas en vDevelop
+
+Para lo que el MCP no permite, como comentar (desactivar) líneas `Rem` o `Libre` de un proceso o manejador (ver `velneo38-programar`, apartado 4.1). Solo con el **sí** del usuario.
+
+1. Abre **vDevelop** por VNC, conéctate al vServer de `config.json` (pide usuario y clave de desarrollo) y abre la solución.
+2. Abre el objeto (proceso, función o formulario) y, en un formulario, el **manejador de evento** que corresponda.
+3. Selecciona cada línea `Rem` o `Libre` indicada y pulsa **Activar/Desactivar línea** (**Shift + F6**, o el botón de la barra de herramientas del editor de procesos). Haz una captura antes y otra después.
+4. Comprueba en la captura que **solo** cambiaron las líneas indicadas.
+5. **Guarda el proyecto** en vDevelop y ciérralo.
+6. Vuelve a `velneo38-programar` (apartado 4.1, paso 5): registro, reinicio de la solución y comprobación por el MCP.
+
+Si una combinación de teclas no llega a la sesión VNC, usa el botón o el menú equivalente de vDevelop en lugar de la tecla.
+
 ## Problemas habituales
 
 - **No conecta**: comprueba host, puerto y que el VNC está activo en el servidor (guía en `velneo38-guia-configuracion`).
