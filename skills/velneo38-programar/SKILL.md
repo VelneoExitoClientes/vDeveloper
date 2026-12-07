@@ -84,10 +84,12 @@ El MCP de vServer **no permite comentar líneas de proceso**: `editarPasos` solo
 
 Cuando haya que comentar las líneas `Rem` o las líneas vacías (sin comando o con el comando `Libre`) de un proceso, función o manejador de evento:
 1. **No lo intentes por el MCP** ni lo sustituyas por borrar las líneas: borrar no es lo mismo que comentar.
-2. Localiza las líneas con una herramienta de lectura del MCP (por ejemplo, `searchObjectsProperties` con `full:true`: los pasos `rem` y `libre` aparecen con su comando) y dile al usuario **cuántas hay y dónde** (objeto, manejador y número de paso).
+2. Localiza las líneas con `searchObjectsProperties` (`type` del objeto, `id`, `full:true`). Mira los **subobjetos de tipo instrucción** de cada manejador (`eventoslot`) o proceso: cada uno trae su `Comando` (`rem`, `libre`…) y, si ya está comentado, la propiedad **`"Desactivada": true`**. El listado resumido de pasos (`eventos[].pasos`) no muestra esa propiedad, así que no te fíes de él para esto.
+   - Revisa **todos** los manejadores del formulario, no solo los conectados a eventos (`eventoconnect`): los que se lanzan desde botones también son `eventoslot`. Recorre también los pasos anidados (dentro de `si`, `sinoSi`, bucles…).
+   - Descarta las líneas que **ya están desactivadas** y dile al usuario **cuántas quedan por comentar y dónde** (objeto, manejador y número de paso). Si no queda ninguna, díselo y no abras vDevelop.
 3. **Pregunta al usuario si quiere hacerlo por vDevelop.** Explícale que el MCP no lo permite y que lo harías tú en vDevelop por VNC.
 4. **Si responde que sí**, hazlo tú en **vDevelop por VNC**, siguiendo `velneo38-vnc` (apartado "Comentar líneas en vDevelop"). Si responde que no, no lo hagas: déjalo anotado y, si quiere, dale los pasos manuales.
-5. Regístralo en `registro-cambios.md` (Herramienta: "vDevelop por VNC"), **reinicia la solución** (apartado 2.1) y vuelve a leer el objeto por el MCP para comprobar que las líneas siguen ahí y que no se ha tocado nada más.
+5. Regístralo en `registro-cambios.md` (Herramienta: "vDevelop por VNC"), **reinicia la solución** (apartado 2.1) y vuelve a leer el objeto por el MCP. Guarda la lectura de antes y compárala con la de después: solo deben cambiar las líneas indicadas, y solo en la propiedad `Desactivada` (que pasa a `true`). El resto del objeto debe quedar igual.
 
 Comentar una línea `Rem` o `Libre` no cambia lo que hace el proceso. Comentar cualquier otra línea **sí** lo cambia: eso solo se hace si está en el plan aprobado.
 

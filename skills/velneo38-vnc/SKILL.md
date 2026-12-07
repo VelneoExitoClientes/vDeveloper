@@ -83,14 +83,17 @@ Lo que muestra la sesión VNC está descrito en `config.json → vnc.que_hay_en_
 
 Para lo que el MCP no permite, como comentar (desactivar) líneas `Rem` o `Libre` de un proceso o manejador (ver `velneo38-programar`, apartado 4.1). Solo con el **sí** del usuario.
 
-1. Abre **vDevelop** por VNC, conéctate al vServer de `config.json` (pide usuario y clave de desarrollo) y abre la solución.
-2. Abre el objeto (proceso, función o formulario) y, en un formulario, el **manejador de evento** que corresponda.
-3. Selecciona cada línea `Rem` o `Libre` indicada y pulsa **Activar/Desactivar línea** (**Shift + F6**, o el botón de la barra de herramientas del editor de procesos). Haz una captura antes y otra después.
+1. Abre **vDevelop** por VNC y abre la solución (botón «Abrir solución…» de la pantalla de inicio). **Revisa el diálogo de conexión antes de pulsar «Conectar»**: puede traer cargado el último servidor y usuario que se usaron en ese equipo, que no tienen por qué ser los de `config.json`. Corrígelos y pide la clave de desarrollo si hace falta.
+2. Abre el proyecto y busca el objeto con el buscador del proyecto. En un formulario, ve al panel **Subobjetos**, pestaña **«Manejadores de eventos»** (no «Conexiones de eventos»), y abre con doble clic el manejador que corresponda: se abre el editor de procesos.
+3. Haz una captura antes. Para cada línea `Rem` o `Libre` indicada: clic derecho sobre la línea → **«Activar/Desactivar línea»**. La línea queda en verde y cursiva. Haz una captura después.
 4. Comprueba en la captura que **solo** cambiaron las líneas indicadas.
-5. **Guarda el proyecto** en vDevelop y ciérralo.
+5. **Guarda el proyecto** (menú **Proyectos → Guardar proyecto**) y cierra vDevelop. Si sigue abierto, el reinicio de la solución puede fallar por «enganches en curso».
 6. Vuelve a `velneo38-programar` (apartado 4.1, paso 5): registro, reinicio de la solución y comprobación por el MCP.
 
-Si una combinación de teclas no llega a la sesión VNC, usa el botón o el menú equivalente de vDevelop en lugar de la tecla.
+Particularidades de vDevelop por noVNC (comprobadas con vDevelop lanzado con el plugin qvnc):
+- **Shift + F6 no llega bien**: llega como F6 y abre el diálogo «Crear objeto». Si pasa, pulsa **Cancelar** (no crea nada) y usa el menú contextual de la línea.
+- **Las combinaciones con Ctrl no llegan bien** (Ctrl+V llegó como una «v»; usa los menús) y **el guion bajo `_` no se escribe**. Para escribir un identificador como `EML_W_MEN`, ponlo en el portapapeles de noVNC y pégalo con clic derecho → «Pegar» en el campo.
+- **No hay gestor de ventanas**: si separas un panel (doble clic en su título), queda flotando sin barra de título y es difícil volver a acoplarlo. Mejor no separarlos. Si un panel es demasiado estrecho, arrastra su borde.
 
 ## Problemas habituales
 
