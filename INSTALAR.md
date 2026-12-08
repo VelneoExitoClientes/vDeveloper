@@ -22,10 +22,11 @@ Copia cada carpeta de `skills/` (todas empiezan por `velneo38-`) al destino eleg
 
 ## 3. Conexiones MCP
 
-- Toma `plantillas/mcp.example.json` como base para el `.mcp.json` de la raíz del proyecto. Si ya existe, añade solo las entradas `velneo-docs` y `vserver`.
+- Toma `plantillas/mcp.example.json` como base para el `.mcp.json` de la raíz del proyecto. Si ya existe, añade solo las entradas `velneo-docs`, `vserver` y, si se usa, `vserver-repositorio`.
 - `velneo-docs` (documentación oficial de Velneo) ya funciona tal cual: `https://doc.velneo.com/~gitbook/mcp`.
 - `vserver`: pide al usuario la URL del MCP de vServer (configurada en vAdmin) y el tipo de autenticación. Si no la sabe, déjala pendiente: el asistente le ofrecerá una guía en el primer uso.
 - La credencial va en una variable de entorno (`VELNEO_MCP_TOKEN` por defecto), nunca escrita en el fichero.
+- `vserver-repositorio` (opcional): solo si se va a integrar con un servidor de repositorio. Pide su URL y usa otra variable de entorno (`VELNEO_MCP_REPO_TOKEN`). Si no se usa, quita esa entrada.
 
 ## 4. Carpeta de trabajo
 
@@ -77,4 +78,5 @@ skills/
   velneo38-jira                  peticiones y estados en Jira
   velneo38-guia-configuracion    guías paso a paso / configuración por VNC
   velneo38-informe               informe HTML final para personas
+  velneo38-repositorio           integrar cambios con el servidor de repositorio
 ```

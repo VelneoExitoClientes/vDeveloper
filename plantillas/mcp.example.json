@@ -10,6 +10,13 @@
       "headers": {
         "Authorization": "Bearer ${VELNEO_MCP_TOKEN}"
       }
+    },
+    "vserver-repositorio": {
+      "type": "http",
+      "url": "https://<servidor-repositorio>:<puerto>/<ruta-del-mcp-configurada-en-vAdmin>",
+      "headers": {
+        "Authorization": "Bearer ${VELNEO_MCP_REPO_TOKEN}"
+      }
     }
   }
 }

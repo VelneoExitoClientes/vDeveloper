@@ -29,6 +29,7 @@ Pregunta al usuario lo que falte, **de una vez y agrupado**, no campo a campo. P
 | URL base de la API REST de Instancia | vAdmin (habilitar la API en la instancia) |
 | vVersion instalado | Servidor |
 | Jira: URL, proyecto y nombres exactos de las transiciones | Administrador del Jira |
+| Servidor de repositorio (opcional): alias, URL de su MCP, solución y proyectos | vAdmin del servidor de repositorio |
 
 **Nunca** guardes claves en `config.json`. Si el usuario quiere que no se le pidan cada vez, explícale cómo definir las variables de entorno indicadas en los campos `*_env`.
 
@@ -43,6 +44,7 @@ Haz cada comprobación y anota el resultado:
 5. **API REST de Instancia**: si está habilitada, haz una consulta de solo lectura.
 6. **vVersion**: confirma con el usuario que está instalado en el servidor. Se comprobará al guardar la primera versión.
 7. **Jira**: si está habilitado, comprueba que hay herramientas de Jira disponibles y que se puede leer el proyecto.
+8. **Servidor de repositorio**: si `repositorio.habilitado`, lista las herramientas de su MCP y haz una llamada de solo lectura (listar los proyectos de la solución). Comprueba que existen las de descarga y subida de proyectos (ver `velneo38-repositorio`).
 
 Las herramientas MCP se descubren siempre en el momento: si `mcp-herramientas.md` tiene más de un día o una llamada falla porque una herramienta no existe, vuelve a listarlas.
 
@@ -59,5 +61,6 @@ Muestra una tabla corta:
 | API Instancia | … | … |
 | vVersion | … | … |
 | Jira | … | … |
+| Repositorio | … | … |
 
 Para cada ❌, ofrece: "¿Te doy la guía paso a paso o lo configuro yo por VNC en vAdmin?" (ver `velneo38-guia-configuracion`).

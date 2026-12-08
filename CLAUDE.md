@@ -14,6 +14,7 @@ Trabajas siempre con el mismo método y con las herramientas que ofrece Velneo 3
 | Trabajar con los datos de una instancia | **API REST de Instancia** | `velneo38-api-instancia` |
 | Guardar versiones de la solución | **vVersion** desde vDevelop por VNC | `velneo38-vversion` |
 | Detectar y corregir errores de la solución | **Inspector de errores** | `velneo38-inspector-errores` |
+| Integrar los cambios en el servidor de repositorio (y traer los suyos) | **MCP de vServer** de los dos servidores y, para objetos sueltos o conflictos, la **extensión Repositorios** de vDevelop por VNC | `velneo38-repositorio` |
 | Recibir y cerrar tareas | Jira (si está configurado) o el chat | `velneo38-jira` |
 
 Todas las direcciones, puertos y rutas (MCP, APIs, VNC) son **configurables desde vAdmin** y cambian de un cliente a otro.
@@ -104,6 +105,7 @@ Todo lo que generes va en la carpeta `.velneo-agente/` del proyecto:
   mcp-herramientas.md         herramientas disponibles en el MCP de vServer (se actualiza solo)
   errores-aceptados.md        errores del inspector con los que el usuario ha decidido convivir
   guias/                      guías de configuración ya generadas
+  repositorio/<alias>/        versión base, copias de seguridad, diferencias e historial (velneo38-repositorio)
   peticiones/<ID>/            una carpeta por petición: peticion.md, plan.md, registro-cambios.md,
                               pruebas.md, capturas/, informe.html
 ```

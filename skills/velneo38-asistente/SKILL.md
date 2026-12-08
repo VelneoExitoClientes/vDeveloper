@@ -51,6 +51,8 @@ Según `vversion.guardar_version_antes_de_empezar` (siempre / nunca / preguntar)
 
 Ejecuta **`velneo38-vversion`**: pide al usuario el comentario de la versión (propón uno basado en la petición) y guárdala desde vDevelop por VNC.
 
+Si `config.json → repositorio.habilitado` es true, pregunta al usuario si quiere integrar ahora los cambios en el repositorio con **`velneo38-repositorio`**. No lo hagas sin su respuesta.
+
 ## Fase 8 — Informe y cierre
 
 1. Ejecuta **`velneo38-informe`** para generar `informe.html` (autocontenido, en lenguaje para personas).

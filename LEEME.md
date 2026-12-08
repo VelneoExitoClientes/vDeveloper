@@ -22,6 +22,7 @@ Un asistente de IA que trabaja con tu aplicación Velneo 38 de la misma forma qu
 | vVersion | Guardar versiones de la solución | Instalado en el servidor |
 | API REST de Administración | Consultar y gestionar el servidor | vAdmin |
 | API REST de Instancia | Consultar y preparar datos | vAdmin |
+| MCP del servidor de repositorio (opcional) | Integrar los cambios en otro vServer (integración, preproducción, cliente) | vAdmin del servidor de repositorio |
 | Jira (opcional) | Recibir tareas y actualizar su estado | Conector de Jira del cliente de IA |
 
 Si falta algo, el asistente te lo dice y te ofrece una **guía paso a paso** o configurarlo él mismo por VNC.
@@ -33,6 +34,7 @@ Si falta algo, el asistente te lo dice y te ofrece una **guía paso a paso** o c
 - "Quiero que en la ficha de cliente se vea el total facturado este año"
 - "Dame una guía para habilitar la API REST de instancia"
 - "Pasa el inspector de errores" / "Lista los errores aceptados"
+- "Qué diferencias hay con el repositorio" / "Sube los cambios al repositorio"
 - "Revisa las fórmulas del proyecto X"
 - "Guarda versión"
 - "Hazme el informe"

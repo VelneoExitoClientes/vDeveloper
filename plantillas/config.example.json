@@ -37,6 +37,20 @@
     "credencial_env": "VELNEO_API_INSTANCIA_KEY"
   },
 
+  "repositorio": {
+    "habilitado": false,
+    "alias": "",
+    "es_produccion": false,
+    "solucion": "",
+    "mcp": {
+      "nombre_servidor_mcp": "vserver-repositorio",
+      "url": "",
+      "token_env": "VELNEO_MCP_REPO_TOKEN"
+    },
+    "proyectos": [],
+    "confirmar_antes_de_enviar": true
+  },
+
   "vversion": {
     "habilitado": true,
     "guardar_version_antes_de_empezar": "preguntar",

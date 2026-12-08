@@ -62,6 +62,7 @@ _Fuente: <enlaces a doc.velneo.com>_
 | `api-instancia.md` | Habilitar la API REST de una instancia, qué tablas exponer y credencial |
 | `vversion.md` | Instalar vVersion en el servidor y comprobar que vDevelop lo ve |
 | `instancia-pruebas.md` | Tener una instancia de desarrollo o pruebas separada de producción |
+| `repositorio.md` | Activar el MCP en el servidor de repositorio, usuario con permisos de administración, crear la solución y sus proyectos allí, y conectarlo al cliente de IA como `vserver-repositorio` |
 | `jira.md` | Conectar Jira al cliente de IA y averiguar los nombres de las transiciones |
 
 Si el usuario pide una guía de algo que no está en la tabla, prepárala igual con el mismo formato.
