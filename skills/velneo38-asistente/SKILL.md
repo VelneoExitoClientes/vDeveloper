@@ -20,6 +20,11 @@ Si falta algo imprescindible para esta petición (por ejemplo, el MCP de vServer
    - **Chat**: ID = `CHAT-AAAAMMDD-HHMM-<palabra-clave>` (por ejemplo `CHAT-20261030-1015-descuentos`).
 2. Crea `.velneo-agente/peticiones/<ID>/peticion.md` con el texto original, el origen, la fecha y quién la pidió.
 3. Si es una petición de Jira, ejecuta la transición "al empezar análisis" (si está configurada).
+4. **Comprobar el repositorio** (solo si `config.json → repositorio.habilitado` es true), antes de entender la aplicación:
+   - Compara desarrollo y repositorio con **`velneo38-repositorio`**, apartado 5 (solo lectura; si aún no hay versión base, créala antes con el apartado 4).
+   - Si el repositorio tiene cambios que no están en desarrollo, dile al usuario qué objetos son y **propón traerlos** antes de empezar (A2 «Recibir» o, si hay objetos en conflicto o solo se quieren algunos, el camino B). **Espera su sí**: sin él no traigas nada. Los conflictos (el mismo objeto cambiado en los dos lados) los decide el usuario.
+   - Si está todo al día, díselo en una línea y sigue.
+   - Anota en `peticion.md` el resultado de la comprobación y lo que decidió el usuario.
 
 ## Fase 2 — Entender la aplicación
 

@@ -10,6 +10,7 @@ description: Programa en una solución Velneo 38 a través del MCP de vServer �
 1. Existe `.velneo-agente/peticiones/<ID>/plan.md` con estado **APROBADO**. Si no, vuelve a `velneo38-disenar`.
 2. El MCP de vServer responde. Si no, ve a `velneo38-entorno`.
 3. Trabajas contra la solución de **desarrollo** de `config.json`. Si es producción (`entorno.es_produccion: true`), pide confirmación expresa antes del primer cambio.
+4. Si `config.json → repositorio.habilitado` es true, en `peticion.md` consta que al empezar la petición se comprobó el repositorio y qué decidió el usuario (Fase 1 de `velneo38-asistente`). Si no consta, vuelve a ese paso antes de programar.
 
 ## 1. Descubrir las herramientas del MCP (siempre dinámico)
 

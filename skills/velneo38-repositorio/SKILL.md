@@ -10,6 +10,7 @@ description: Integra en un servidor de repositorio (otro vServer) los objetos ca
 - **Servidor de desarrollo**: el vServer donde se programa (el de `velneo38-programar`).
 - **Servidor de repositorio**: otro vServer que guarda la versión "oficial" de la solución (de integración, de preproducción, del cliente…). Lo que se integra allí es lo que verán los demás.
 - **Versión base**: copia local de cómo estaba el repositorio la última vez que se sincronizó. Sirve para saber **quién** cambió cada objeto (desarrollo, repositorio o los dos) y detectar conflictos.
+- **Al empezar cada petición** (Fase 1 de `velneo38-asistente`), si el repositorio está habilitado, se usa esta skill para detectar los cambios (apartado 5) y **proponer** traer los del repositorio. Solo se traen con el sí del usuario.
 
 Cómo funciona Velneo por dentro (comprobado en el código de la extensión Repositorios de vDevelop):
 - Los proyectos viajan entre servidores **completos**, como ficheros binarios `.vca` (aplicación) y `.vcd` (datos). No se transfieren objetos sueltos.
