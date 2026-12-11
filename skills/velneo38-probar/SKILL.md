@@ -45,6 +45,7 @@ Fecha: … · Instancia: … · Usuario de prueba: <solo el nombre, nunca la cla
 
 ## 4. Si algo falla
 
+- Si un control no se ve o no está activo como esperabas, revisa primero el ciclo de apertura (regla de oro de `CLAUDE.md`): sus condiciones de visible y de activo, y en qué señal se ejecuta el manejador que lo cambia. Un comando en la Pre- o la Post-inicialización lo anula el refresco del On show. Descártalo antes de dar el caso por fallido o de reportarlo a soporte como fallo de Velneo.
 - Si la causa está dentro de lo aprobado: corrige con `velneo38-programar`, pasa el inspector y **repite la prueba completa del criterio**.
 - Si el arreglo cambia el alcance: vuelve a `velneo38-disenar`.
 - Si la corrección se hace por el MCP, **reinicia la solución** antes de repetir la prueba.

@@ -79,6 +79,24 @@ Los cambios hechos en la solución por el MCP de vServer **no se dan por buenos 
 
 El detalle está en `velneo38-programar` y `velneo38-probar`.
 
+## Regla de oro: el ciclo de apertura de los objetos visuales
+
+Al abrir un formulario (u otro objeto visual) hay **tres momentos**, en este orden. Cada uno es una señal que se puede atrapar con una conexión de evento ([conexión de evento](https://doc.velneo.com/velneo-vdevelop/proyectos-objetos-y-editores/proyecto-de-aplicacion/sub-objetos-de-vistas-de-datos/conexion-de-evento)):
+
+| Señal | Cuándo se lanza | Qué hay disponible |
+|---|---|---|
+| **Pre-Inicialización** | Al mandar abrir el objeto. | La ficha, si el objeto tiene una asociada. La interfaz **todavía no existe**. |
+| **Post-inicialización** | Después de la Pre-Inicialización. | El objeto visual ya está construido, pero el usuario **aún no lo ve**. |
+| **On show** | Cuando el usuario ya ve el objeto en pantalla. | Todo. |
+
+**En el On show se refrescan todos los controles del formulario**: se vuelven a evaluar su **condición de visible** y su **condición de activo**. Si un manejador conectado a la Pre- o a la Post-inicialización muestra, oculta, activa o desactiva un control con un comando, el refresco del On show lo sobrescribe y el control queda como diga su condición. El manejador sí se ejecutó, pero el refresco llegó después. **El manejador conectado al On show se ejecuta después de ese refresco**, así que lo que haga se mantiene.
+
+- **Al programar**: mostrar u ocultar y activar o desactivar controles se hace, siempre que se pueda, con **manejadores de evento que usen los comandos correspondientes**, conectados al **On show** (o a un evento posterior, como el cambio de ficha o de un campo), **nunca** a la Pre- ni a la Post-inicialización. En la Pre-Inicialización no se usan comandos sobre controles: aún no existen.
+- **Si el control ya tiene condición de visible o de activo**: pregunta al usuario si prefiere mantener la condición o pasar a un manejador, y actúa según lo que elija. Si elige el manejador, pregúntale también si se quita la condición, para que no haya dos reglas sobre el mismo control.
+- **Al probar o validar un caso**: si un control no se ve o no está activo como esperabas, revisa antes sus condiciones y en qué señal se ejecuta el manejador. Mientras no lo descartes, no lo des por fallo de la aplicación ni de la plataforma.
+
+El detalle está en `velneo38-programar`, `velneo38-disenar`, `velneo38-revisar` y `velneo38-probar`.
+
 ## Reglas de seguridad
 
 - **Credenciales**: pide usuario y clave cuando hagan falta (VNC, vDevelop, APIs). No las escribas en ficheros, informes, comentarios de Jira ni en el chat. Solo se aceptan en variables de entorno indicadas en la configuración.

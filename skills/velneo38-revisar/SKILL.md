@@ -65,6 +65,7 @@ Una fórmula antigua sin paréntesis **puede estar calculando hoy algo distinto 
 | **Cambios de ID** | Todo cambio de ID de `registro-cambios.md` tiene aceptación expresa anotada y lo acordado sobre los datos (fichero de datos de la tabla o traspaso de campo). Ver las reglas de oro de `CLAUDE.md`. |
 | **Alcance** | Todo lo modificado corresponde a un paso del plan aprobado. Si hay algo fuera del plan, se informa. |
 | **Nomenclatura** | Los objetos nuevos siguen `normas-cliente.md` y la nomenclatura del `mapa-aplicacion.md`. |
+| **Ciclo de apertura de formularios** | Es hallazgo: un manejador conectado a la Pre- o a la Post-inicialización que muestre, oculte, active o desactive un control (el On show lo anula); un manejador de la Pre-Inicialización que actúe sobre controles; o un control con condición de visible o de activo y, además, un manejador que lo cambie, sin que el usuario lo haya decidido. Ver la regla de oro de `CLAUDE.md`. |
 | **Referencias** | Lo que se renombró o borró no sigue referenciado en otros objetos. |
 
 ## 3. Resultado

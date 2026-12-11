@@ -52,6 +52,17 @@ Ningún cambio hecho por el MCP se da por bueno hasta reiniciar la solución.
 4. Después del reinicio, vuelve a leer los objetos cambiados y confirma que siguen como se esperaba.
 5. Regístralo en `registro-cambios.md` con la acción **"reinicio de solución"** y la herramienta usada.
 
+### 2.2 Mostrar, ocultar, activar o desactivar controles (ciclo de apertura)
+
+Sigue la regla de oro del ciclo de apertura de `CLAUDE.md` (Pre-Inicialización → Post-inicialización → On show; en el On show se vuelven a evaluar la condición de visible y la de activo, y después se ejecuta el manejador conectado al On show).
+
+1. Antes de programar la visibilidad o la activación de un control, **lee sus condiciones** por el MCP (`searchObjectsProperties` con `full:true`): condición de visible y condición de activo.
+2. **Si no tiene condición**: crea un manejador de evento con los comandos para mostrar u ocultar (o activar o desactivar), conectado al **On show** o a un evento posterior (cambio de ficha, cambio de un campo…). Nunca a la Pre- ni a la Post-inicialización: el On show lo sobrescribiría. En la Pre-Inicialización no uses comandos sobre controles.
+3. **Si ya tiene condición**: para y pregunta al usuario si prefiere mantener la condición o pasar a un manejador.
+   - Si elige **la condición**: ajusta la condición (con paréntesis, regla de las fórmulas).
+   - Si elige **el manejador**: prográmalo como en el punto 2 y pregúntale también si se quita la condición, para que no haya dos reglas sobre el mismo control.
+4. Anota en `registro-cambios.md` lo que eligió el usuario.
+
 ## 3. Reglas de oro: cambios de identificador (ID)
 
 En Velneo todo se relaciona por el ID. **Un cambio de ID nunca se hace sin la aceptación expresa del programador**, aunque esté en el plan aprobado: pide la confirmación justo antes de aplicarlo.

@@ -11,7 +11,8 @@ description: Analiza una petición de desarrollo Velneo y presenta al usuario un
 
 1. Lee `peticion.md`, `normas-cliente.md` y la parte relevante de `mapa-aplicacion.md`.
 2. Confirma con `velneo38-documentacion` la forma correcta de resolverlo en Velneo. Consulta la página de cada comando, función y tipo de objeto que piensas usar: el plan no puede apoyarse en algo que no esté comprobado en la documentación oficial.
-3. Si hay dudas que cambian el diseño, pregunta **antes** de escribir el plan. Junta las preguntas en un solo mensaje y propón una respuesta por defecto para cada una.
+3. Si el cambio muestra, oculta, activa o desactiva controles, diséñalo según el ciclo de apertura de `CLAUDE.md`: manejadores de evento con los comandos correspondientes, conectados al **On show** (o a un evento posterior), nunca a la Pre- ni a la Post-inicialización. Si algún control afectado ya tiene condición de visible o de activo, incluye entre las dudas del punto 4 si el usuario prefiere la condición o el manejador (y, si elige el manejador, si se quita la condición). Refleja la respuesta en el plan técnico.
+4. Si hay dudas que cambian el diseño, pregunta **antes** de escribir el plan. Junta las preguntas en un solo mensaje y propón una respuesta por defecto para cada una.
 
 ## 2. Escribir `plan.md`
 
