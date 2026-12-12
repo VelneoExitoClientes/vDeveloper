@@ -51,7 +51,7 @@ Haz cada comprobación y anota el resultado:
 6. **vVersion**: confirma con el usuario que está instalado en el servidor. Se comprobará al guardar la primera versión.
 7. **Jira**: si está habilitado, comprueba que hay herramientas de Jira disponibles y que se puede leer el proyecto.
 8. **Servidor de repositorio**: si `repositorio.habilitado`, lista las herramientas de su MCP y haz una llamada de solo lectura (listar los proyectos de la solución). Comprueba que existen las de descarga y subida de proyectos (ver `velneo38-repositorio`).
-9. **Credenciales Velneo**: comprueba qué variables de `vnc.*_env` y `credenciales_velneo` están definidas, **sin ver su valor** (`[ -n "$VAR" ] && echo definida || echo falta`). Las que falten se pedirán en la sesión cuando hagan falta.
+9. **Credenciales Velneo**: comprueba qué variables de `vnc.*_env` y `credenciales_velneo` están definidas, **sin ver su valor** (`[ -n "${VAR+x}" ] && echo definida || echo falta`; una clave definida pero vacía es válida: usuario sin clave). Las que falten se pedirán en la sesión cuando hagan falta.
 
 Las herramientas MCP se descubren siempre en el momento: si `mcp-herramientas.md` tiene más de un día o una llamada falla porque una herramienta no existe, vuelve a listarlas.
 
