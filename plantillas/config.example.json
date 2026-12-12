@@ -28,7 +28,7 @@
   },
 
   "credenciales_velneo": {
-    "_comentario": "Variables de entorno con el usuario y la clave de cada componente. Si una no está definida, el asistente la pide en la sesión.",
+    "_comentario": "Variables de entorno con el usuario y la clave de cada componente. Si una no está definida, el asistente la pide en la sesión. Una clave definida con valor vacío es válida (usuario sin clave).",
     "vclient":     { "usuario_env": "VELNEO_VCLIENT_USUARIO",     "clave_env": "VELNEO_VCLIENT_CLAVE" },
     "vdevelop":    { "usuario_env": "VELNEO_VDEVELOP_USUARIO",    "clave_env": "VELNEO_VDEVELOP_CLAVE" },
     "vadmin":      { "usuario_env": "VELNEO_VADMIN_USUARIO",      "clave_env": "VELNEO_VADMIN_CLAVE" },

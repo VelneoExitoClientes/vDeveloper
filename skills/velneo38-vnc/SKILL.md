@@ -11,10 +11,12 @@ description: Conecta por VNC al entorno Velneo 38 para ver y controlar vClient, 
 - **Usuario y clave del VNC**: variables de entorno de `config.json → vnc.usuario_env` y `vnc.clave_env`.
 - **Usuario y clave de cada componente de Velneo** (vClient, vDevelop, vAdmin, vDataClient, extensión Repositorios): variables de `config.json → credenciales_velneo.<componente>.usuario_env` y `.clave_env`.
 - **Si la variable está definida, úsala sin preguntar. Si no lo está, pide ese dato al usuario** para esta sesión.
-- Comprueba si una variable existe **sin ver su valor**:
+- **Una variable definida con valor vacío es válida**: significa que ese usuario no tiene clave (es habitual en servidores de desarrollo). No la des por «falta» ni pidas la clave.
+- Comprueba si una variable existe **sin ver su valor**, con `${VAR+x}`, que distingue «definida aunque esté vacía» de «no definida» (`[ -n "$VAR" ]` no sirve: da «falta» con la clave vacía):
   ```bash
-  [ -n "$VELNEO_VCLIENT_CLAVE" ] && echo definida || echo falta
+  [ -n "${VELNEO_VCLIENT_CLAVE+x}" ] && echo definida || echo falta
   ```
+  Si da «falta» pero el usuario dice que la definió en su `~/.bashrc`, puede que la shell del agente no cargue ese fichero: repite la comprobación con `bash -ic '…'`, y usa también `bash -ic` en los comandos que la utilicen.
 - **Nunca** muestres, leas ni copies el valor de una variable de credenciales: ni `echo`, ni en ficheros, ni en el chat, ni en el plan o el informe. Úsala solo dentro de comandos, donde la shell la sustituye (ver 2.2). Las credenciales que te dé el usuario tampoco se guardan ni se repiten.
 
 ## 2. Formas de ver la pantalla
@@ -76,11 +78,12 @@ Cuando un componente (vClient, vDevelop, vAdmin, vDataClient o la extensión Rep
    ```bash
    vncdo -s <host>::<puerto> move <x> <y> click 1 type "$VELNEO_VCLIENT_USUARIO"
    ```
-3. Clic en el campo de clave y escríbela, siempre con la variable:
+3. Clic en el campo de clave, bórralo si trae algo y escríbela, siempre con la variable:
    ```bash
    vncdo -s <host>::<puerto> move <x> <y> click 1 type "$VELNEO_VCLIENT_CLAVE" key enter
    ```
    (Añade `-p "$VELNEO_VNC_CLAVE"` si el VNC tiene clave. Cambia `VCLIENT` por el componente que toque.)
+   Si la variable de la clave está **definida pero vacía**, no escribas nada: deja el campo de clave en blanco y pulsa Intro (`vncdo … move <x> <y> click 1 key enter`).
 4. Haz una captura y comprueba que se entró.
 
 Ten en cuenta:
