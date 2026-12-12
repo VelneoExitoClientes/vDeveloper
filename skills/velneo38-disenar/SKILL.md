@@ -39,6 +39,7 @@ Estado: BORRADOR v1   (BORRADOR vN → APROBADO vN)
 ## Criterios de aceptación
 - [ ] CA1: <cuando hago X, debe pasar Y>
 - [ ] CA2: …
+- [ ] (Solo en errores) Con los pasos que lo reproducían, el fallo ya no ocurre.
 
 ## Cómo lo vamos a probar
 | Prueba | Criterio | Cómo (VNC en vClient / API de Instancia / vDataClient) | Datos de prueba |

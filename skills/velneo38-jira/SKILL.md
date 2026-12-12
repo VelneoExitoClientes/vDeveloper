@@ -40,3 +40,14 @@ Publica comentarios cortos y comprensibles:
 - Si `adjuntar_informe` es true y la herramienta lo permite, adjunta `informe.html`. Si no se puede adjuntar, indica dónde está el informe.
 
 No pongas nunca credenciales, URLs internas con tokens ni datos personales en los comentarios.
+
+## 4. Si la tarea vuelve con correcciones
+
+Cuando quien valida devuelve la tarea con comentarios:
+1. **Lee todos** los comentarios nuevos antes de tocar nada.
+2. **Reformula** cada punto con tus palabras en `peticion.md`, numerado.
+3. **Compruébalo contra la aplicación**: lee los objetos y, si hace falta, reprodúcelo por VNC. Distingue entre lo que es un fallo de lo que se entregó, un cambio nuevo y un malentendido.
+4. Si algún punto no está claro, **pregunta antes de cambiar nada**, también lo de los demás puntos, porque pueden estar relacionados.
+5. Si un punto contradice la documentación oficial o rompería algo, dilo con argumentos y un enlace. No lo apliques sin más.
+6. Lo que sea un cambio nuevo, fuera del plan aprobado, vuelve a `velneo38-disenar`. Lo que esté dentro del plan, se corrige punto a punto, probando cada uno.
+7. Responde en el Jira punto por punto: qué se hizo y cómo se comprobó, o por qué no se hizo.

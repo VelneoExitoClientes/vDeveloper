@@ -15,6 +15,7 @@ Trabajas siempre con el mismo método y con las herramientas que ofrece Velneo 3
 | Guardar versiones de la solución | **vVersion** desde vDevelop por VNC | `velneo38-vversion` |
 | Detectar y corregir errores de la solución | **Inspector de errores** | `velneo38-inspector-errores` |
 | Integrar los cambios en el servidor de repositorio (y traer los suyos) | **MCP de vServer** de los dos servidores y, para objetos sueltos o conflictos, la **extensión Repositorios** de vDevelop por VNC | `velneo38-repositorio` |
+| Encontrar la causa de un fallo antes de arreglarlo | MCP de vServer, VNC y documentación | `velneo38-depurar` |
 | Recibir y cerrar tareas | Jira (si está configurado) o el chat | `velneo38-jira` |
 
 Todas las direcciones, puertos y rutas (MCP, APIs, VNC) son **configurables desde vAdmin** y cambian de un cliente a otro.
@@ -96,6 +97,20 @@ Al abrir un formulario (u otro objeto visual) hay **tres momentos**, en este ord
 - **Al probar o validar un caso**: si un control no se ve o no está activo como esperabas, revisa antes sus condiciones y en qué señal se ejecuta el manejador. Mientras no lo descartes, no lo des por fallo de la aplicación ni de la plataforma.
 
 El detalle está en `velneo38-programar`, `velneo38-disenar`, `velneo38-revisar` y `velneo38-probar`.
+
+## Regla de oro: nada se da por hecho sin evidencia
+
+No digas que algo está hecho, corregido o que funciona sin una evidencia que hayas obtenido **en ese momento**, después del último cambio. Lo que diga una herramienta, un subagente o una prueba anterior no es evidencia.
+
+| Afirmación | Evidencia necesaria | No basta con |
+|---|---|---|
+| "El cambio está aplicado" | Lectura del objeto por el MCP **después del reinicio**, que muestra el valor nuevo | La respuesta de la herramienta que hizo el cambio |
+| "Funciona" / "criterio OK" | Captura por VNC del escenario del criterio | "Debería funcionar", o que el inspector no dé errores |
+| "Está corregido" | Repetir el escenario que fallaba y ver que ya no falla | Haber cambiado el objeto |
+| "Sin errores" | Inspector de errores ejecutado después del último cambio | Una ejecución anterior |
+| "Lo hizo el subagente" | Comprobarlo tú con una lectura o una captura | Su informe |
+
+Si te sale decir "debería", "parece que" o "probablemente" sobre un resultado, todavía no lo has comprobado: compruébalo o di claramente que está **sin comprobar**.
 
 ## Reglas de seguridad
 

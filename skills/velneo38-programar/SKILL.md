@@ -109,6 +109,7 @@ Comentar una línea `Rem` o `Libre` no cambia lo que hace el proceso. Comentar c
 
 - Todos los pasos del plan aparecen en `registro-cambios.md`.
 - La solución se ha **reiniciado después del último cambio** y el reinicio terminó bien.
+- Cada objeto cambiado se ha vuelto a leer por el MCP después del reinicio y muestra lo esperado (regla de la evidencia de `CLAUDE.md`).
 - El inspector de errores no muestra errores nuevos (o están aceptados).
 - La revisión (`velneo38-revisar`) no tiene hallazgos propios pendientes.
 - Resume al usuario en pocas líneas qué se creó o modificó, y continúa con las pruebas (`velneo38-probar`).

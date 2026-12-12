@@ -23,6 +23,7 @@ Para cada criterio de aceptación:
 3. Comprueba el resultado **en pantalla** y, si aplica, también en los datos (API de Instancia o vDataClient).
 4. Guarda la captura que lo demuestra en `capturas/`.
 5. Prueba también algún caso límite razonable (campo vacío, valor negativo, registro sin enlace…).
+6. Si la petición es un error, repite el escenario exacto que lo reproducía y guarda la captura de "después" junto a la de "antes", para que el informe muestre las dos.
 
 Anota cualquier cosa extraña que veas aunque no forme parte de la prueba: va en "Otros hallazgos".
 
@@ -45,6 +46,7 @@ Fecha: … · Instancia: … · Usuario de prueba: <solo el nombre, nunca la cla
 
 ## 4. Si algo falla
 
+- Si un criterio falla y la causa no es evidente, usa **`velneo38-depurar`** antes de tocar nada.
 - Si un control no se ve o no está activo como esperabas, revisa primero el ciclo de apertura (regla de oro de `CLAUDE.md`): sus condiciones de visible y de activo, y en qué señal se ejecuta el manejador que lo cambia. Un comando en la Pre- o la Post-inicialización lo anula el refresco del On show. Descártalo antes de dar el caso por fallido o de reportarlo a soporte como fallo de Velneo.
 - Si la causa está dentro de lo aprobado: corrige con `velneo38-programar`, pasa el inspector y **repite la prueba completa del criterio**.
 - Si el arreglo cambia el alcance: vuelve a `velneo38-disenar`.
@@ -58,4 +60,4 @@ Fecha: … · Instancia: … · Usuario de prueba: <solo el nombre, nunca la cla
 ## 5. Resultado
 
 No se pasa a guardar versión e informe hasta que todos los criterios estén en ✅, salvo que el usuario decida aceptar alguno en ❌ (apúntalo en `pruebas.md` con su motivo).
-No inventes resultados: cada OK o KO tiene que corresponder a algo que hayas comprobado de verdad.
+Cada ✅ o ❌ de `pruebas.md` tiene que tener su evidencia (captura o lectura) obtenida después del último cambio. Si un criterio no se ha podido comprobar, ponlo como **sin comprobar**, no como ✅.

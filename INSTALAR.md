@@ -72,6 +72,7 @@ skills/
   velneo38-revisar               revisión: fórmulas con paréntesis, cambios de ID, alcance
   velneo38-vnc                   acceso a vClient, vAdmin, vDataClient y vDevelop
   velneo38-probar                pruebas contra criterios de aceptación
+  velneo38-depurar               encontrar la causa de un fallo antes de arreglarlo
   velneo38-vversion              guardar versión con vVersion desde vDevelop
   velneo38-api-admin             API REST de Administración
   velneo38-api-instancia         API REST de Instancia

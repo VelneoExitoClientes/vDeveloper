@@ -30,6 +30,8 @@ Si falta algo imprescindible para esta petición (por ejemplo, el MCP de vServer
 
 Ejecuta **`velneo38-conocer-app`** sobre la parte de la solución afectada. Si hay conceptos de Velneo que no domines, consulta **`velneo38-documentacion`**.
 
+Si la petición es un **error** (un Jira de tipo error, o algo que "no funciona"), reprodúcelo antes de diseñar el arreglo, con **`velneo38-depurar`** (apartados 1 a 3). Si no se reproduce, díselo al usuario antes de seguir.
+
 ## Fase 3 — Diseñar y presentar el plan
 
 Ejecuta **`velneo38-disenar`**. El resultado es `plan.md` con la explicación para el usuario, el plan técnico, los criterios de aceptación y el plan de pruebas.
@@ -60,9 +62,14 @@ Si `config.json → repositorio.habilitado` es true, pregunta al usuario si quie
 
 ## Fase 8 — Informe y cierre
 
+0. Antes del informe y de mover el Jira, repasa que todo lo que vas a afirmar tiene su evidencia en `registro-cambios.md` y en `pruebas.md` (regla de la evidencia de `CLAUDE.md`). Lo que no la tenga, va al informe como **sin comprobar**.
 1. Ejecuta **`velneo38-informe`** para generar `informe.html` (autocontenido, en lenguaje para personas).
 2. Si es Jira: comentario con el resumen, adjuntar el informe (si está configurado) y transición "al terminar" (**Listo para validar**). Nunca cierres ni resuelvas la tarea.
 3. Si es chat: entrega el informe y resume en 3-4 líneas qué se hizo y qué debe validar el usuario.
+
+## Si la petición vuelve con correcciones
+
+Sigue `velneo38-jira`, apartado 4 (también si las correcciones llegan por chat) y retoma el flujo en la fase que corresponda: Fase 3 si cambia el alcance, Fase 5 si no.
 
 ## Si el usuario interrumpe con otra cosa
 
