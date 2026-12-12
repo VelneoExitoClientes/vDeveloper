@@ -1,6 +1,6 @@
 ---
 name: velneo38-vnc
-description: Conecta por VNC al entorno Velneo 38 para ver y controlar vClient, vAdmin, vDataClient y vDevelop — probar la aplicación, revisar datos, configurar el servidor desde vAdmin o hacer en vDevelop lo que el MCP no permite (por ejemplo, guardar versión con vVersion). Pide SIEMPRE usuario y clave al conectar. Úsala cuando haya que "abrir el vClient", "entrar en vAdmin", "ver los datos en vDataClient", "abrir vDevelop" o probar visualmente. Si no hay escritorio VNC, puede lanzar vClient como servidor VNC con el plugin qvnc.
+description: Conecta por VNC al entorno Velneo 38 para ver y controlar vClient, vAdmin, vDataClient y vDevelop — probar la aplicación, revisar datos, configurar el servidor desde vAdmin o hacer en vDevelop lo que el MCP no permite (por ejemplo, guardar versión con vVersion). Usa las credenciales de las variables de entorno configuradas o, si no hay, las pide al usuario. Úsala cuando haya que "abrir el vClient", "entrar en vAdmin", "ver los datos en vDataClient", "abrir vDevelop" o probar visualmente. Si no hay escritorio VNC, puede lanzar vClient como servidor VNC con el plugin qvnc.
 ---
 
 # Acceso por VNC a los componentes de Velneo
@@ -8,8 +8,14 @@ description: Conecta por VNC al entorno Velneo 38 para ver y controlar vClient, 
 ## 1. Datos de conexión
 
 - Host y puerto: `config.json → vnc`.
-- **Usuario y clave: pídelos SIEMPRE al usuario** al conectar. No los guardes en ningún fichero ni los repitas en el chat.
-- Si además hay que entrar en un componente de Velneo (vClient, vAdmin, vDevelop…), pide también el usuario y la clave de Velneo de ese componente, si son distintos.
+- **Usuario y clave del VNC**: variables de entorno de `config.json → vnc.usuario_env` y `vnc.clave_env`.
+- **Usuario y clave de cada componente de Velneo** (vClient, vDevelop, vAdmin, vDataClient, extensión Repositorios): variables de `config.json → credenciales_velneo.<componente>.usuario_env` y `.clave_env`.
+- **Si la variable está definida, úsala sin preguntar. Si no lo está, pide ese dato al usuario** para esta sesión.
+- Comprueba si una variable existe **sin ver su valor**:
+  ```bash
+  [ -n "$VELNEO_VCLIENT_CLAVE" ] && echo definida || echo falta
+  ```
+- **Nunca** muestres, leas ni copies el valor de una variable de credenciales: ni `echo`, ni en ficheros, ni en el chat, ni en el plan o el informe. Úsala solo dentro de comandos, donde la shell la sustituye (ver 2.2). Las credenciales que te dé el usuario tampoco se guardan ni se repiten.
 
 ## 2. Formas de ver la pantalla
 
@@ -28,11 +34,11 @@ Después, con las herramientas del navegador: captura de pantalla, clic, escribi
 **B) vncdotool por línea de comandos (si no tienes navegador).**
 ```bash
 pip install vncdotool
-vncdo -s <host>::<puerto> -p "<clave>" capture pantalla.png       # ver
-vncdo -s <host>::<puerto> -p "<clave>" move 400 300 click 1       # clic
-vncdo -s <host>::<puerto> -p "<clave>" type "texto" key enter     # escribir
+vncdo -s <host>::<puerto> -p "$VELNEO_VNC_CLAVE" capture pantalla.png       # ver
+vncdo -s <host>::<puerto> -p "$VELNEO_VNC_CLAVE" move 400 300 click 1       # clic
+vncdo -s <host>::<puerto> -p "$VELNEO_VNC_CLAVE" type "texto" key enter     # escribir
 ```
-Pasa la clave por una variable de entorno para que no quede en el historial. Mira cada captura antes de la siguiente acción.
+La clave va siempre por la variable de entorno (`vnc.clave_env`), nunca escrita en el comando, para que no quede en el historial. Si el VNC no tiene clave (por ejemplo, vClient con qvnc), quita `-p`. Mira cada captura antes de la siguiente acción.
 
 **C) Visor del usuario.** El usuario abre su visor VNC y el agente le guía paso a paso ("pulsa…", "¿qué ves ahora?").
 
@@ -45,11 +51,12 @@ Si el servidor no tiene un escritorio VNC con los componentes abiertos, o quiere
    - El usuario de Velneo con el que se entra necesita **permiso de ejecución sobre la instancia** de la aplicación.
 2. **Arrancar vClient** con la plataforma VNC, indicando tamaño de pantalla y puerto, y la conexión a la instancia:
    ```bash
-   vClient -platform vnc:size=1280x800:port=5901 vatps://<usuario>@<host>/<INSTANCIA_APP>
+   vClient -platform vnc:size=1280x800:port=5901 "vatps://$VELNEO_VCLIENT_USUARIO@<host>/<INSTANCIA_APP>"
    ```
+   (Si `credenciales_velneo.vclient.usuario_env` no está definida, pon el usuario que te dé el usuario.)
    - `size=AnchoxAlto`: resolución de la sesión. Usa la misma al interpretar las capturas para que los clics no se desplacen.
    - `port=N`: puerto VNC por el que se servirá vClient. Elige uno libre y distinto del de otras sesiones.
-   - `vatps://usuario@host/INSTANCIA_APP`: servidor, usuario e instancia de **aplicación** (la de pruebas de `config.json`). La **clave** no va en la línea de comandos: se escribe en la pantalla de acceso de vClient por VNC, o la teclea el usuario.
+   - `vatps://usuario@host/INSTANCIA_APP`: servidor, usuario e instancia de **aplicación** (la de pruebas de `config.json`). La **clave** no va en la línea de comandos: se escribe en la pantalla de acceso de vClient por VNC (apartado 2.2), o la teclea el usuario.
    - Lanza vClient en segundo plano y apunta el proceso para cerrarlo al terminar.
 3. **Conectarse** a `<host>:<puerto>` con cualquiera de las formas del apartado 2 (noVNC con websockify apuntando a ese puerto, vncdotool o el visor del usuario).
 4. **Comprobar que cargó**: haz una captura. Si vClient muestra **«No se ha podido cargar la aplicación»**, lo normal es que el usuario no tenga permiso de ejecución sobre la instancia o que el nombre de la instancia no sea exacto: revísalo (vAdmin o `velneo38-api-admin`) antes de seguir.
@@ -59,6 +66,27 @@ Ten en cuenta:
 - **Varios a la vez**: con qvnc, varios clientes VNC pueden ver y manejar la **misma** sesión simultáneamente. Es útil para que el usuario mire en directo lo que haces, pero avísale para que no toque mientras pruebas.
 - **Sin cifrar**: el protocolo VNC (RFB) de qvnc va sin cifrar. Úsalo solo en local o en una red de confianza (o a través de un túnel SSH/VPN). No lo expongas a Internet.
 - **Sin OpenGL**: lo que dependa de OpenGL (algunos controles gráficos o visores 3D) puede no verse o verse distinto. Si una prueba depende de ello, dilo y pruébalo en un escritorio real o con el usuario.
+
+## 2.2 Iniciar sesión de forma autónoma
+
+Cuando un componente (vClient, vDevelop, vAdmin, vDataClient o la extensión Repositorios) muestre su pantalla de acceso y sus variables de `credenciales_velneo` estén definidas, entra tú sin pedir nada:
+
+1. Haz una captura de la pantalla de acceso y localiza los campos de usuario y clave.
+2. Clic en el campo de usuario, bórralo si trae un valor anterior y escribe el usuario:
+   ```bash
+   vncdo -s <host>::<puerto> move <x> <y> click 1 type "$VELNEO_VCLIENT_USUARIO"
+   ```
+3. Clic en el campo de clave y escríbela, siempre con la variable:
+   ```bash
+   vncdo -s <host>::<puerto> move <x> <y> click 1 type "$VELNEO_VCLIENT_CLAVE" key enter
+   ```
+   (Añade `-p "$VELNEO_VNC_CLAVE"` si el VNC tiene clave. Cambia `VCLIENT` por el componente que toque.)
+4. Haz una captura y comprueba que se entró.
+
+Ten en cuenta:
+- **La clave se teclea siempre con vncdotool**, aunque estés mirando la pantalla con noVNC: con las herramientas del navegador tendrías que escribir el valor literal, y eso no se permite. Con qvnc no hay problema, porque admite varios clientes a la vez. Si el escritorio VNC solo admite una conexión, o no hay vncdotool, la clave la teclea el usuario.
+- **Si el acceso falla dos veces, para** y avisa al usuario, para no bloquear la cuenta. Puede que la variable esté mal definida o que algún carácter de la clave no llegue bien por VNC (por ejemplo, el guion bajo por noVNC). No lo intentes más veces.
+- No hagas capturas con el contenido de la clave visible, y no guardes en `capturas/` las de la pantalla de acceso.
 
 ## 3. Componentes
 
@@ -83,7 +111,7 @@ Lo que muestra la sesión VNC está descrito en `config.json → vnc.que_hay_en_
 
 Para lo que el MCP no permite, como comentar (desactivar) líneas `Rem` o `Libre` de un proceso o manejador (ver `velneo38-programar`, apartado 4.1). Solo con el **sí** del usuario.
 
-1. Abre **vDevelop** por VNC y abre la solución (botón «Abrir solución…» de la pantalla de inicio). **Revisa el diálogo de conexión antes de pulsar «Conectar»**: puede traer cargado el último servidor y usuario que se usaron en ese equipo, que no tienen por qué ser los de `config.json`. Corrígelos y pide la clave de desarrollo si hace falta.
+1. Abre **vDevelop** por VNC y abre la solución (botón «Abrir solución…» de la pantalla de inicio). **Revisa el diálogo de conexión antes de pulsar «Conectar»**: puede traer cargado el último servidor y usuario que se usaron en ese equipo, que no tienen por qué ser los de `config.json`. Corrígelos y entra con las variables de `credenciales_velneo.vdevelop` (apartado 2.2) o, si no están definidas, pide la clave de desarrollo.
 2. Abre el proyecto y busca el objeto con el buscador del proyecto. En un formulario, ve al panel **Subobjetos**, pestaña **«Manejadores de eventos»** (no «Conexiones de eventos»), y abre con doble clic el manejador que corresponda: se abre el editor de procesos.
 3. Haz una captura antes. Para cada línea `Rem` o `Libre` indicada: clic derecho sobre la línea → **«Activar/Desactivar línea»**. La línea queda en verde y cursiva. Haz una captura después.
 4. Comprueba en la captura que **solo** cambiaron las líneas indicadas.

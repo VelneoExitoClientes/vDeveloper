@@ -18,9 +18,9 @@ vVersion debe estar **instalado en el servidor**. De momento, guardar una versi�
 
 ## 2. Abrir vDevelop y la solución
 
-1. Conéctate por VNC (`velneo38-vnc`). Pide usuario y clave del VNC.
+1. Conéctate por VNC (`velneo38-vnc`), con las variables de `vnc.*_env` o, si no están definidas, pidiendo usuario y clave del VNC.
 2. Abre **vDevelop** (según `vnc.que_hay_en_el_escritorio`).
-3. Conéctate al vServer de `config.json`. Pide al usuario el **usuario y la clave de desarrollo** de vDevelop.
+3. Conéctate al vServer de `config.json`. Entra con el **usuario y la clave de desarrollo** de las variables de `credenciales_velneo.vdevelop` (`velneo38-vnc`, apartado 2.2) o, si no están definidas, pídeselos al usuario.
 4. Abre la solución `config.json → vserver.solucion`.
 
 ## 3. Guardar la versión

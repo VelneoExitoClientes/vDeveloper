@@ -156,7 +156,7 @@ Para proyectos con conflictos, o cuando el usuario quiere integrar solo algunos 
 
 1. **Decisiones previas**: para cada conflicto de `diferencias.md`, pregunta al usuario qué versión se queda (desarrollo o repositorio) y anótalo en la columna "Decisión". No decidas tú.
 2. Conéctate por VNC (`velneo38-vnc`), abre **vDevelop** conectado al **servidor de desarrollo** con la solución.
-3. Abre la extensión **Repositorios** (menú Ver o barra principal). Si el repositorio no está dado de alta, créalo en la propia extensión (tipo Velneo, dirección del servidor de repositorio, solución, usuario y clave que te dé el usuario: no las escribas en ningún fichero).
+3. Abre la extensión **Repositorios** (menú Ver o barra principal). Si el repositorio no está dado de alta, créalo en la propia extensión (tipo Velneo, dirección del servidor de repositorio, solución, y usuario y clave de las variables de `credenciales_velneo.repositorio`, tecleados como en `velneo38-vnc` apartado 2.2, o, si no están definidas, los que te dé el usuario: no los escribas en ningún fichero).
 4. Pulsa **Obtener última versión** y entra en el repositorio. Comprueba que las diferencias que muestra coinciden con `diferencias.md`; si no coinciden, para y díselo al usuario (puede que la versión base de la extensión no sea la misma que la nuestra).
 5. **Resolver conflictos**: en cada objeto en conflicto, elige con doble clic la versión acordada en el paso 1.
 6. **Traer al desarrollo** lo que viene del repositorio: selecciona esos objetos y usa **Integrar (recibir) los seleccionados**. Guarda los proyectos de desarrollo y **reinicia la solución de desarrollo** (regla de `CLAUDE.md`).

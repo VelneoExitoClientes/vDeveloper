@@ -20,9 +20,20 @@
   "vnc": {
     "host": "",
     "puerto": 5900,
+    "usuario_env": "VELNEO_VNC_USUARIO",
+    "clave_env": "VELNEO_VNC_CLAVE",
     "modo_visualizacion": "novnc",
     "_modo_visualizacion": "novnc (navegador del agente) | vncdotool (línea de comandos) | visor (el usuario mira y el agente guía)",
     "que_hay_en_el_escritorio": "Describe aquí qué muestra la sesión VNC y cómo se abre cada componente (vClient, vAdmin, vDataClient, vDevelop)."
+  },
+
+  "credenciales_velneo": {
+    "_comentario": "Variables de entorno con el usuario y la clave de cada componente. Si una no está definida, el asistente la pide en la sesión.",
+    "vclient":     { "usuario_env": "VELNEO_VCLIENT_USUARIO",     "clave_env": "VELNEO_VCLIENT_CLAVE" },
+    "vdevelop":    { "usuario_env": "VELNEO_VDEVELOP_USUARIO",    "clave_env": "VELNEO_VDEVELOP_CLAVE" },
+    "vadmin":      { "usuario_env": "VELNEO_VADMIN_USUARIO",      "clave_env": "VELNEO_VADMIN_CLAVE" },
+    "vdataclient": { "usuario_env": "VELNEO_VDATACLIENT_USUARIO", "clave_env": "VELNEO_VDATACLIENT_CLAVE" },
+    "repositorio": { "usuario_env": "VELNEO_REPO_USUARIO",        "clave_env": "VELNEO_REPO_CLAVE" }
   },
 
   "api_admin": {

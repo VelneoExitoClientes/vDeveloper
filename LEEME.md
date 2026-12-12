@@ -8,7 +8,7 @@ Un asistente de IA que trabaja con tu aplicación Velneo 38 de la misma forma qu
 2. **Estudia tu aplicación** y la documentación oficial de Velneo. Trabaja siempre de la mano de la documentación: antes de usar un comando, una función o una propiedad, consulta cómo funciona.
 3. **Te presenta una propuesta**: qué ha entendido, cómo lo resolverá, qué va a tocar y cómo lo probará. Tú la corriges hasta que te convenza.
 4. **Programa solo lo que apruebes**, a través del MCP de vServer, y revisa la solución con el inspector de errores. Si hay algún error que prefieras mantener, se lo dices y lo recuerda. Además revisa lo programado: por ejemplo, que todas las fórmulas lleven paréntesis, porque Velneo calcula de izquierda a derecha sin precedencia de operadores.
-5. **Lo prueba** en vClient por VNC (te pedirá usuario y clave), con capturas como evidencia.
+5. **Lo prueba** en vClient por VNC (con las credenciales de tus variables de entorno o, si no las tienes, te las pedirá), con capturas como evidencia.
 6. **Guarda una versión** de la solución con vVersion, con el comentario que tú le indiques.
 7. **Te entrega un informe** en HTML, fácil de leer, con todo lo que hizo y cómo comprobarlo. Si la petición vino de Jira, deja la tarea **lista para validar**.
 

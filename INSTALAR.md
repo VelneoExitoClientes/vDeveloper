@@ -27,6 +27,7 @@ Copia cada carpeta de `skills/` (todas empiezan por `velneo38-`) al destino eleg
 - `vserver`: pide al usuario la URL del MCP de vServer (configurada en vAdmin) y el tipo de autenticación. Si no la sabe, déjala pendiente: el asistente le ofrecerá una guía en el primer uso.
 - La credencial va en una variable de entorno (`VELNEO_MCP_TOKEN` por defecto), nunca escrita en el fichero.
 - `vserver-repositorio` (opcional): solo si se va a integrar con un servidor de repositorio. Pide su URL y usa otra variable de entorno (`VELNEO_MCP_REPO_TOKEN`). Si no se usa, quita esa entrada.
+- Credenciales de Velneo (opcional): para que el asistente entre solo por VNC, el usuario puede definir las variables de `config.json → vnc` (`VELNEO_VNC_USUARIO`, `VELNEO_VNC_CLAVE`) y de `credenciales_velneo` (`VELNEO_VCLIENT_*`, `VELNEO_VDEVELOP_*`, `VELNEO_VADMIN_*`, `VELNEO_VDATACLIENT_*`, `VELNEO_REPO_*`, cada una con `_USUARIO` y `_CLAVE`). Las define él en su terminal; tú no escribas los valores. Las que no estén se pedirán en la sesión.
 
 ## 4. Carpeta de trabajo
 

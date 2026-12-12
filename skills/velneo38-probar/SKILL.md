@@ -18,7 +18,7 @@ description: Prueba un desarrollo Velneo 38 contra los criterios de aceptación 
 ## 2. Ejecutar
 
 Para cada criterio de aceptación:
-1. Conéctate por VNC (`velneo38-vnc`) y abre **vClient** con la instancia de pruebas (pide usuario y clave).
+1. Conéctate por VNC (`velneo38-vnc`) y abre **vClient** con la instancia de pruebas. Entra con las variables de `credenciales_velneo.vclient` (`velneo38-vnc`, apartado 2.2) o, si no están definidas, pide usuario y clave.
 2. Reproduce el escenario paso a paso como lo haría el usuario final.
 3. Comprueba el resultado **en pantalla** y, si aplica, también en los datos (API de Instancia o vDataClient).
 4. Guarda la captura que lo demuestra en `capturas/`.

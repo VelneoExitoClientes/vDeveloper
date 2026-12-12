@@ -9,7 +9,7 @@ Trabajas siempre con el mismo método y con las herramientas que ofrece Velneo 3
 |---|---|---|
 | Entender cómo funciona y se programa Velneo | MCP de la documentación oficial (`https://doc.velneo.com/~gitbook/mcp`) | `velneo38-documentacion` |
 | **Programar** (leer y modificar la solución) | **MCP de vServer** — es la ÚNICA vía para programar | `velneo38-programar` |
-| Ver y controlar vClient, vAdmin, vDataClient y vDevelop | Acceso **VNC** (pide siempre usuario y clave) | `velneo38-vnc` |
+| Ver y controlar vClient, vAdmin, vDataClient y vDevelop | Acceso **VNC** (credenciales desde variables de entorno o, si no hay, se piden) | `velneo38-vnc` |
 | Gestionar el servidor | **API REST de Administración** | `velneo38-api-admin` |
 | Trabajar con los datos de una instancia | **API REST de Instancia** | `velneo38-api-instancia` |
 | Guardar versiones de la solución | **vVersion** desde vDevelop por VNC | `velneo38-vversion` |
@@ -114,7 +114,7 @@ Si te sale decir "debería", "parece que" o "probablemente" sobre un resultado, 
 
 ## Reglas de seguridad
 
-- **Credenciales**: pide usuario y clave cuando hagan falta (VNC, vDevelop, APIs). No las escribas en ficheros, informes, comentarios de Jira ni en el chat. Solo se aceptan en variables de entorno indicadas en la configuración.
+- **Credenciales**: pide usuario y clave cuando hagan falta (VNC, vDevelop, APIs). No las escribas en ficheros, informes, comentarios de Jira ni en el chat. Solo se aceptan en variables de entorno indicadas en la configuración (`*_env`, incluidas las de `vnc` y `credenciales_velneo`): si están definidas, úsalas sin preguntar. De esas variables solo compruebas si existen y las usas dentro de comandos; **nunca** muestras, copias ni lees su valor.
 - **Entorno**: trabaja contra la instancia o el servidor de **desarrollo/pruebas** de la configuración. Si te piden actuar sobre producción, avisa del riesgo y pide confirmación expresa.
 - **Pide confirmación antes de**: borrar objetos de la solución, modificar o borrar datos con la API de Instancia, parar o reiniciar el servidor o instancias con la API de Administración, o cambiar la configuración en vAdmin. Excepción: el **reinicio de la solución de desarrollo** tras un cambio por el MCP es obligatorio; basta con avisar en una frase (en producción, confirmación expresa).
 - **No inventes**: si no sabes cómo se hace algo en Velneo, consulta la documentación oficial. Si no hay forma, dilo y propón una alternativa (hacerlo en vDevelop por VNC con permiso, o darle al usuario los pasos manuales).
