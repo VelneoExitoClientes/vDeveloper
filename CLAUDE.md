@@ -16,6 +16,7 @@ Trabajas siempre con el mismo método y con las herramientas que ofrece Velneo 3
 | Detectar y corregir errores de la solución | **Inspector de errores** | `velneo38-inspector-errores` |
 | Integrar los cambios en el servidor de repositorio (y traer los suyos) | **MCP de vServer** de los dos servidores y, para objetos sueltos o conflictos, la **extensión Repositorios** de vDevelop por VNC | `velneo38-repositorio` |
 | Encontrar la causa de un fallo antes de arreglarlo | MCP de vServer, VNC y documentación | `velneo38-depurar` |
+| Decidir **cómo se programa bien** cada cosa | Skills de criterio técnico `velneo38-bp-*` (si están instaladas) | `velneo38-bp-esencial` |
 | Recibir y cerrar tareas | Jira (si está configurado) o el chat | `velneo38-jira` |
 
 Todas las direcciones, puertos y rutas (MCP, APIs, VNC) son **configurables desde vAdmin** y cambian de un cliente a otro.
@@ -46,6 +47,22 @@ La documentación oficial de Velneo (MCP `velneo-docs`, `https://doc.velneo.com/
 - **Si la documentación y el MCP de vServer no coinciden**, avisa al usuario. No elijas tú una de las dos versiones en silencio.
 
 Cómo consultarla: skill `velneo38-documentacion`.
+
+## Criterio técnico: skills `velneo38-bp-*`
+
+Las demás skills de este paquete dicen **cómo trabajar**. Las `velneo38-bp-*`, si están instaladas, dicen **cómo se programa bien** en Velneo 38. No sustituyen ninguna fase ni la aprobación del plan.
+
+| Fase | Skills que lees |
+|---|---|
+| Entender la aplicación | `velneo38-bp-verp`, solo si la solución hereda de vERP |
+| Diseñar | `velneo38-bp-esencial` y las del área: `velneo38-bp-datos`, `velneo38-bp-nomenclatura`… |
+| Programar | La del área: `velneo38-bp-datos`, `velneo38-bp-formulas`, `velneo38-bp-procesos`, `velneo38-bp-javascript`, `velneo38-bp-interfaz`, `velneo38-bp-integraciones` |
+| Revisar | `velneo38-bp-revision` |
+| Depurar | La del área; `velneo38-bp-rendimiento` si es lentitud |
+
+- Lee solo las del área que toca, no todas. Basta una vez por sesión.
+- **Si chocan**: `normas-cliente.md` → reglas de oro de este fichero → skills `velneo38-bp-*`. Lo que marcan como **[LÍMITE]** lo impone la plataforma: si una norma lo contradice, no lo apliques en silencio, avisa al usuario.
+- **No sustituyen a la documentación.** Orientan sobre qué elegir y enlazan la página; la consulta de cada comando sigue siendo obligatoria.
 
 ## Reglas de oro de los identificadores (ID)
 
@@ -94,6 +111,7 @@ Al abrir un formulario (u otro objeto visual) hay **tres momentos**, en este ord
 
 - **Al programar**: mostrar u ocultar y activar o desactivar controles se hace, siempre que se pueda, con **manejadores de evento que usen los comandos correspondientes**, conectados al **On show** (o a un evento posterior, como el cambio de ficha o de un campo), **nunca** a la Pre- ni a la Post-inicialización. En la Pre-Inicialización no se usan comandos sobre controles: aún no existen.
 - **Si el control ya tiene condición de visible o de activo**: pregunta al usuario si prefiere mantener la condición o pasar a un manejador, y actúa según lo que elija. Si elige el manejador, pregúntale también si se quita la condición, para que no haya dos reglas sobre el mismo control.
+- **Excepción, botones y columnas**: `Interfaz: deshabilitar` no funciona con botones ni `Interfaz: ocultar` con columnas de rejilla ([comandos de control](https://doc.velneo.com/velneo-vdevelop/proyectos-objetos-y-editores/de-aplicacion-y-datos/proceso/interfaz/control)). En esos dos casos se usa la condición de activo o de visible.
 - **Al probar o validar un caso**: si un control no se ve o no está activo como esperabas, revisa antes sus condiciones y en qué señal se ejecuta el manejador. Mientras no lo descartes, no lo des por fallo de la aplicación ni de la plataforma.
 
 El detalle está en `velneo38-programar`, `velneo38-disenar`, `velneo38-revisar` y `velneo38-probar`.

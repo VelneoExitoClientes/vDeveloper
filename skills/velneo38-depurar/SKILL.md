@@ -23,6 +23,7 @@ description: Busca la causa de un fallo en una aplicación Velneo 38 antes de ar
    - Herencia: el objeto se ha cambiado en un proyecto distinto del que se ejecuta.
    - Plano de ejecución: el proceso corre en otro plano y no ve las variables o la ficha que esperas.
    - Cambios recientes: mira `registro-cambios.md` y, si hace falta, la versión anterior en vVersion.
+   Si está instalada, mira también la skill `velneo38-bp-*` del área; si el fallo es de lentitud, `velneo38-bp-rendimiento`.
 3. Busca un objeto parecido que **sí** funcione y anota todas las diferencias, por pequeñas que sean.
 4. Consulta la documentación oficial de cada comando o función implicada (`velneo38-documentacion`).
 
