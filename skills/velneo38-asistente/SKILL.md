@@ -1,6 +1,6 @@
 ---
 name: velneo38-asistente
-description: Flujo de trabajo completo del asistente de desarrollo Velneo 38. Úsala SIEMPRE que llegue una petición de desarrollo, corrección o cambio en una aplicación Velneo, tanto por Jira ("haz el jira ABC-123", un enlace a Jira) como por chat ("añade un campo…", "crea un proceso que…", "arregla…"). Coordina el resto de skills velneo38-* en orden: recibir, entender la app, diseñar, aprobar, programar, inspector de errores, probar, guardar versión, informe y cierre.
+description: Flujo de trabajo completo del asistente de desarrollo Velneo 38. Úsala SIEMPRE que llegue una petición de desarrollo, corrección o cambio en una aplicación Velneo, tanto por Jira ("haz el jira ABC-123", un enlace a Jira) como por chat ("añade un campo…", "crea un proceso que…", "arregla…"). Coordina el resto de skills velneo38-* en orden, recibir, entender la app, diseñar, aprobar, programar, inspector de errores, probar, guardar versión, informe y cierre.
 ---
 
 # Asistente Velneo 38 — flujo de trabajo
