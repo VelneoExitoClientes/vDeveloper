@@ -50,7 +50,7 @@ Cómo consultarla: skill `velneo38-documentacion`.
 
 ## Criterio técnico: skills `velneo38-bp-*`
 
-Las skills de este paquete dicen **cómo trabajar**. Las `velneo38-bp-*`, si están instaladas, dicen **cómo se programa bien** en Velneo 38. No sustituyen ninguna fase ni la aprobación del plan.
+Las demás skills de este paquete dicen **cómo trabajar**. Las `velneo38-bp-*`, si están instaladas, dicen **cómo se programa bien** en Velneo 38. No sustituyen ninguna fase ni la aprobación del plan.
 
 | Fase | Skills que lees |
 |---|---|

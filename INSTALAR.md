@@ -15,7 +15,7 @@ Pregunta al usuario:
 
 Copia cada carpeta de `skills/` (todas empiezan por `velneo38-`) al destino elegido, manteniendo los ficheros internos (por ejemplo, `velneo38-informe/plantilla-informe.html`).
 
-**Skills de criterio técnico (recomendadas).** Si el usuario tiene las `velneo38-bp-*`, cópialas al mismo destino, con sus carpetas `references/`. Son once y no chocan en nombre con las de este paquete. Si está instalada `velneo-fundamentos`, avisa: su contenido ya está en ellas y se activarían las dos. Pregunta antes de retirarla.
+Las once `velneo38-bp-*` son de criterio técnico: cópialas con sus carpetas `references/`. Si está instalada `velneo-fundamentos`, avisa: su contenido ya está en ellas y se activarían las dos. Pregunta antes de retirarla.
 
 ## 2. Instrucciones generales
 
@@ -83,4 +83,17 @@ skills/
   velneo38-guia-configuracion    guías paso a paso / configuración por VNC
   velneo38-informe               informe HTML final para personas
   velneo38-repositorio           integrar cambios con el servidor de repositorio
+
+  Criterio técnico (cómo se programa bien en Velneo):
+  velneo38-bp-esencial           modelo mental, arquitectura y qué leer según la tarea
+  velneo38-bp-nomenclatura       identificadores, abreviaturas, carpetas y comentarios
+  velneo38-bp-datos              tablas, campos, índices, actualizaciones y triggers
+  velneo38-bp-formulas           sintaxis, operadores y funciones
+  velneo38-bp-procesos           comandos nativos, planos y transacciones
+  velneo38-bp-javascript         cuándo usarlo y la API de Velneo
+  velneo38-bp-interfaz           formularios, rejillas, menús, marco e informes
+  velneo38-bp-integraciones      API REST, HTTP, JSON, ficheros y seguridad
+  velneo38-bp-rendimiento        cloud, transacciones grandes y límites
+  velneo38-bp-verp               ampliar vERP sin tocarlo y patrones
+  velneo38-bp-revision           lista de comprobación técnica
 ```

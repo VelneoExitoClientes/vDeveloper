@@ -45,6 +45,17 @@ Si falta algo, el asistente te lo dice y te ofrece una **guía paso a paso** o c
 - `.velneo-agente/normas-cliente.md`: vuestras convenciones de nombres, lo que no se toca, etc.
 - `CLAUDE.md` y las skills se pueden editar para adaptar el método a tu equipo.
 
+## Criterio técnico
+
+Las skills `velneo38-bp-*` reúnen buenas prácticas de programación en Velneo 38: datos, fórmulas, procesos, JavaScript, interfaz, integraciones y rendimiento. El asistente lee solo las del área que toca. Cada regla indica su origen:
+
+- **[LÍMITE]** lo impone la plataforma.
+- **[BP]** lo recomienda la documentación oficial.
+- **[vERP]** es costumbre de vERP; solo se sigue si tu proyecto no tiene otra.
+- **[EQUIPO]** y **[CRITERIO]** son reglas de quienes mantienen las skills, no de la documentación.
+
+Tus `normas-cliente.md` mandan sobre todas menos sobre los límites de la plataforma. Los ejemplos de vERP son de vERP_2, versión 37.0.
+
 ## Seguridad
 
 - Las claves no se guardan nunca en ficheros: se piden cuando hacen falta o se leen de variables de entorno.
