@@ -26,6 +26,7 @@ Para cada paso del plan técnico:
 
 1. **Lee antes de escribir**: consulta el estado actual del objeto que vas a tocar.
    **Consulta la documentación oficial** (`velneo38-documentacion`) de cada comando, función, propiedad o tipo de objeto que vayas a usar en este paso, si no lo has consultado ya en esta sesión. No escribas nada de memoria.
+   Si está instalada, lee antes la skill `velneo38-bp-*` del área del paso (tabla de `CLAUDE.md`).
 2. **Aplica el cambio** con la herramienta del MCP. Sigue la nomenclatura de `normas-cliente.md` y del `mapa-aplicacion.md`.
 3. **Verifica**: vuelve a leer el objeto y confirma que quedó como se esperaba.
 4. **Registra** en `registro-cambios.md`:
@@ -59,6 +60,7 @@ Sigue la regla de oro del ciclo de apertura de `CLAUDE.md` (Pre-Inicialización 
 
 1. Antes de programar la visibilidad o la activación de un control, **lee sus condiciones** por el MCP (`searchObjectsProperties` con `full:true`): condición de visible y condición de activo.
 2. **Si no tiene condición**: crea un manejador de evento con los comandos para mostrar u ocultar (o activar o desactivar), conectado al **On show** o a un evento posterior (cambio de ficha, cambio de un campo…). Nunca a la Pre- ni a la Post-inicialización: el On show lo sobrescribiría. En la Pre-Inicialización no uses comandos sobre controles.
+   **Excepción**: para activar o desactivar un **botón** o para ocultar una **columna de rejilla** esos comandos no funcionan ([comandos de control](https://doc.velneo.com/velneo-vdevelop/proyectos-objetos-y-editores/de-aplicacion-y-datos/proceso/interfaz/control)). Usa su condición, apoyada en una variable local si hace falta un cálculo.
 3. **Si ya tiene condición**: para y pregunta al usuario si prefiere mantener la condición o pasar a un manejador.
    - Si elige **la condición**: ajusta la condición (con paréntesis, regla de las fórmulas).
    - Si elige **el manejador**: prográmalo como en el punto 2 y pregúntale también si se quita la condición, para que no haya dos reglas sobre el mismo control.

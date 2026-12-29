@@ -68,6 +68,11 @@ Una fórmula antigua sin paréntesis **puede estar calculando hoy algo distinto 
 | **Ciclo de apertura de formularios** | Es hallazgo: un manejador conectado a la Pre- o a la Post-inicialización que muestre, oculte, active o desactive un control (el On show lo anula); un manejador de la Pre-Inicialización que actúe sobre controles; o un control con condición de visible o de activo y, además, un manejador que lo cambie, sin que el usuario lo haya decidido. Ver la regla de oro de `CLAUDE.md`. |
 | **Referencias** | Lo que se renombró o borró no sigue referenciado en otros objetos. |
 
+### 2.1 Revisión técnica
+
+Si está instalada, pasa también la lista de **`velneo38-bp-revision`** sobre los mismos objetos: ámbito, triggers, transacciones, planos, índices, rendimiento y nombres. No repitas lo ya comprobado en los apartados 1 y 2.
+Anota sus hallazgos en la misma tabla del apartado 3, con su nivel (rompe / degrada / mantener) al principio de la columna "Hallazgo". En objetos previos se informa, no se corrige sin permiso.
+
 ## 3. Resultado
 
 Guarda la revisión en `peticiones/<ID>/revision-<n>.md`:
@@ -78,4 +83,4 @@ Guarda la revisión en `peticiones/<ID>/revision-<n>.md`:
 ```
 
 Resume al usuario en una línea, por ejemplo: "Revisión: 3 fórmulas agrupadas (propias, corregidas), 1 fórmula antigua con riesgo (pendiente de tu decisión), sin otros hallazgos".
-No se pasa a pruebas con hallazgos **propios** sin corregir. Los hallazgos previos pueden quedar pendientes si el usuario lo decide, y se anotan en el informe.
+No se pasa a pruebas con hallazgos **propios** sin corregir; los de nivel "mantener" pueden quedar aceptados por el usuario. Los hallazgos previos pueden quedar pendientes si el usuario lo decide, y se anotan en el informe.

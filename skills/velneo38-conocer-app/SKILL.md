@@ -24,6 +24,7 @@ Usa solo herramientas **de lectura** del MCP de vServer (consulta `.velneo-agent
 - Nomenclatura real que usa el cliente (prefijos, idioma), para seguirla.
 
 Si algún concepto no está claro, consulta `velneo38-documentacion`.
+Si la solución hereda de vERP y está instalada `velneo38-bp-verp`, léela: explica cómo ampliarlo sin tocarlo.
 
 ## 3. Actualizar el mapa
 

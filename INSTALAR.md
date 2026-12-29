@@ -15,6 +15,8 @@ Pregunta al usuario:
 
 Copia cada carpeta de `skills/` (todas empiezan por `velneo38-`) al destino elegido, manteniendo los ficheros internos (por ejemplo, `velneo38-informe/plantilla-informe.html`).
 
+**Skills de criterio técnico (recomendadas).** Si el usuario tiene las `velneo38-bp-*`, cópialas al mismo destino, con sus carpetas `references/`. Son once y no chocan en nombre con las de este paquete. Si está instalada `velneo-fundamentos`, avisa: su contenido ya está en ellas y se activarían las dos. Pregunta antes de retirarla.
+
 ## 2. Instrucciones generales
 
 - Copia `CLAUDE.md` a la raíz del proyecto.
